@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>List Pattern</title>
+
+    <link rel="stylesheet" href="../../components/Button/Button.css" />
+    <link rel="stylesheet" href="../../components/Input/Input.css" />
+    <link rel="stylesheet" href="../../components/Card/Card.css" />
+    <link rel="stylesheet" href="../../styles/global.css" />
+    <link rel="stylesheet" href="../../styles/tokens.css" />
+    <link rel="stylesheet" href="../../styles/layout.css" />
+  </head>
+
+  <body class="page">
+    <main class="page__content">
+      <section class="ui-card form-pattern">
+
+        <div class="list-header">
+          <h2 class="ui-card__title">List</h2>
+          <button class="button" type="button">Add item</button>
+        </div>
+
+        <div class="ui-field">
+          <span class="ui-field__label">Search</span>
+          <input class="ui-input" type="text" placeholder="Type to filter..." />
+        </div>
+
+        <div class="list-grid">
+          <div class="ui-card">
+            <h3 class="ui-card__title">Item 1</h3>
+            <p class="ui-card__text">List item description.</p>
+            <button class="button" type="button">Open</button>
+          </div>
+
+          <div class="ui-card">
+            <h3 class="ui-card__title">Item 2</h3>
+            <p class="ui-card__text">List item description.</p>
+            <button class="button" type="button">Open</button>
+          </div>
+
+          <div class="ui-card">
+            <h3 class="ui-card__title">Item 3</h3>
+            <p class="ui-card__text">List item description.</p>
+            <button class="button" type="button" disabled>Disabled</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

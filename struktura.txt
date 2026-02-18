@@ -1,0 +1,2997 @@
+─validate
+│   │   │   │           applicability.d.ts
+│   │   │   │           applicability.js
+│   │   │   │           applicability.js.map
+│   │   │   │           boolSchema.d.ts
+│   │   │   │           boolSchema.js
+│   │   │   │           boolSchema.js.map
+│   │   │   │           dataType.d.ts
+│   │   │   │           dataType.js
+│   │   │   │           dataType.js.map
+│   │   │   │           defaults.d.ts
+│   │   │   │           defaults.js
+│   │   │   │           defaults.js.map
+│   │   │   │           index.d.ts
+│   │   │   │           index.js
+│   │   │   │           index.js.map
+│   │   │   │           keyword.d.ts
+│   │   │   │           keyword.js
+│   │   │   │           keyword.js.map
+│   │   │   │           subschema.d.ts
+│   │   │   │           subschema.js
+│   │   │   │           subschema.js.map
+│   │   │   │
+│   │   │   ├───refs
+│   │   │   │   │   data.json
+│   │   │   │   │   json-schema-draft-06.json
+│   │   │   │   │   json-schema-draft-07.json
+│   │   │   │   │   json-schema-secure.json
+│   │   │   │   │   jtd-schema.d.ts
+│   │   │   │   │   jtd-schema.js
+│   │   │   │   │   jtd-schema.js.map
+│   │   │   │   │
+│   │   │   │   ├───json-schema-2019-09
+│   │   │   │   │   │   index.d.ts
+│   │   │   │   │   │   index.js
+│   │   │   │   │   │   index.js.map
+│   │   │   │   │   │   schema.json
+│   │   │   │   │   │
+│   │   │   │   │   └───meta
+│   │   │   │   │           applicator.json
+│   │   │   │   │           content.json
+│   │   │   │   │           core.json
+│   │   │   │   │           format.json
+│   │   │   │   │           meta-data.json
+│   │   │   │   │           validation.json
+│   │   │   │   │
+│   │   │   │   └───json-schema-2020-12
+│   │   │   │       │   index.d.ts
+│   │   │   │       │   index.js
+│   │   │   │       │   index.js.map
+│   │   │   │       │   schema.json
+│   │   │   │       │
+│   │   │   │       └───meta
+│   │   │   │               applicator.json
+│   │   │   │               content.json
+│   │   │   │               core.json
+│   │   │   │               format-annotation.json
+│   │   │   │               meta-data.json
+│   │   │   │               unevaluated.json
+│   │   │   │               validation.json
+│   │   │   │
+│   │   │   ├───runtime
+│   │   │   │       equal.d.ts
+│   │   │   │       equal.js
+│   │   │   │       equal.js.map
+│   │   │   │       parseJson.d.ts
+│   │   │   │       parseJson.js
+│   │   │   │       parseJson.js.map
+│   │   │   │       quote.d.ts
+│   │   │   │       quote.js
+│   │   │   │       quote.js.map
+│   │   │   │       re2.d.ts
+│   │   │   │       re2.js
+│   │   │   │       re2.js.map
+│   │   │   │       timestamp.d.ts
+│   │   │   │       timestamp.js
+│   │   │   │       timestamp.js.map
+│   │   │   │       ucs2length.d.ts
+│   │   │   │       ucs2length.js
+│   │   │   │       ucs2length.js.map
+│   │   │   │       uri.d.ts
+│   │   │   │       uri.js
+│   │   │   │       uri.js.map
+│   │   │   │       validation_error.d.ts
+│   │   │   │       validation_error.js
+│   │   │   │       validation_error.js.map
+│   │   │   │
+│   │   │   ├───standalone
+│   │   │   │       index.d.ts
+│   │   │   │       index.js
+│   │   │   │       index.js.map
+│   │   │   │       instance.d.ts
+│   │   │   │       instance.js
+│   │   │   │       instance.js.map
+│   │   │   │
+│   │   │   ├───types
+│   │   │   │       index.d.ts
+│   │   │   │       index.js
+│   │   │   │       index.js.map
+│   │   │   │       json-schema.d.ts
+│   │   │   │       json-schema.js
+│   │   │   │       json-schema.js.map
+│   │   │   │       jtd-schema.d.ts
+│   │   │   │       jtd-schema.js
+│   │   │   │       jtd-schema.js.map
+│   │   │   │
+│   │   │   └───vocabularies
+│   │   │       │   code.d.ts
+│   │   │       │   code.js
+│   │   │       │   code.js.map
+│   │   │       │   draft2020.d.ts
+│   │   │       │   draft2020.js
+│   │   │       │   draft2020.js.map
+│   │   │       │   draft7.d.ts
+│   │   │       │   draft7.js
+│   │   │       │   draft7.js.map
+│   │   │       │   errors.d.ts
+│   │   │       │   errors.js
+│   │   │       │   errors.js.map
+│   │   │       │   metadata.d.ts
+│   │   │       │   metadata.js
+│   │   │       │   metadata.js.map
+│   │   │       │   next.d.ts
+│   │   │       │   next.js
+│   │   │       │   next.js.map
+│   │   │       │
+│   │   │       ├───applicator
+│   │   │       │       additionalItems.d.ts
+│   │   │       │       additionalItems.js
+│   │   │       │       additionalItems.js.map
+│   │   │       │       additionalProperties.d.ts
+│   │   │       │       additionalProperties.js
+│   │   │       │       additionalProperties.js.map
+│   │   │       │       allOf.d.ts
+│   │   │       │       allOf.js
+│   │   │       │       allOf.js.map
+│   │   │       │       anyOf.d.ts
+│   │   │       │       anyOf.js
+│   │   │       │       anyOf.js.map
+│   │   │       │       contains.d.ts
+│   │   │       │       contains.js
+│   │   │       │       contains.js.map
+│   │   │       │       dependencies.d.ts
+│   │   │       │       dependencies.js
+│   │   │       │       dependencies.js.map
+│   │   │       │       dependentSchemas.d.ts
+│   │   │       │       dependentSchemas.js
+│   │   │       │       dependentSchemas.js.map
+│   │   │       │       if.d.ts
+│   │   │       │       if.js
+│   │   │       │       if.js.map
+│   │   │       │       index.d.ts
+│   │   │       │       index.js
+│   │   │       │       index.js.map
+│   │   │       │       items.d.ts
+│   │   │       │       items.js
+│   │   │       │       items.js.map
+│   │   │       │       items2020.d.ts
+│   │   │       │       items2020.js
+│   │   │       │       items2020.js.map
+│   │   │       │       not.d.ts
+│   │   │       │       not.js
+│   │   │       │       not.js.map
+│   │   │       │       oneOf.d.ts
+│   │   │       │       oneOf.js
+│   │   │       │       oneOf.js.map
+│   │   │       │       patternProperties.d.ts
+│   │   │       │       patternProperties.js
+│   │   │       │       patternProperties.js.map
+│   │   │       │       prefixItems.d.ts
+│   │   │       │       prefixItems.js
+│   │   │       │       prefixItems.js.map
+│   │   │       │       properties.d.ts
+│   │   │       │       properties.js
+│   │   │       │       properties.js.map
+│   │   │       │       propertyNames.d.ts
+│   │   │       │       propertyNames.js
+│   │   │       │       propertyNames.js.map
+│   │   │       │       thenElse.d.ts
+│   │   │       │       thenElse.js
+│   │   │       │       thenElse.js.map
+│   │   │       │
+│   │   │       ├───core
+│   │   │       │       id.d.ts
+│   │   │       │       id.js
+│   │   │       │       id.js.map
+│   │   │       │       index.d.ts
+│   │   │       │       index.js
+│   │   │       │       index.js.map
+│   │   │       │       ref.d.ts
+│   │   │       │       ref.js
+│   │   │       │       ref.js.map
+│   │   │       │
+│   │   │       ├───discriminator
+│   │   │       │       index.d.ts
+│   │   │       │       index.js
+│   │   │       │       index.js.map
+│   │   │       │       types.d.ts
+│   │   │       │       types.js
+│   │   │       │       types.js.map
+│   │   │       │
+│   │   │       ├───dynamic
+│   │   │       │       dynamicAnchor.d.ts
+│   │   │       │       dynamicAnchor.js
+│   │   │       │       dynamicAnchor.js.map
+│   │   │       │       dynamicRef.d.ts
+│   │   │       │       dynamicRef.js
+│   │   │       │       dynamicRef.js.map
+│   │   │       │       index.d.ts
+│   │   │       │       index.js
+│   │   │       │       index.js.map
+│   │   │       │       recursiveAnchor.d.ts
+│   │   │       │       recursiveAnchor.js
+│   │   │       │       recursiveAnchor.js.map
+│   │   │       │       recursiveRef.d.ts
+│   │   │       │       recursiveRef.js
+│   │   │       │       recursiveRef.js.map
+│   │   │       │
+│   │   │       ├───format
+│   │   │       │       format.d.ts
+│   │   │       │       format.js
+│   │   │       │       format.js.map
+│   │   │       │       index.d.ts
+│   │   │       │       index.js
+│   │   │       │       index.js.map
+│   │   │       │
+│   │   │       ├───jtd
+│   │   │       │       discriminator.d.ts
+│   │   │       │       discriminator.js
+│   │   │       │       discriminator.js.map
+│   │   │       │       elements.d.ts
+│   │   │       │       elements.js
+│   │   │       │       elements.js.map
+│   │   │       │       enum.d.ts
+│   │   │       │       enum.js
+│   │   │       │       enum.js.map
+│   │   │       │       error.d.ts
+│   │   │       │       error.js
+│   │   │       │       error.js.map
+│   │   │       │       index.d.ts
+│   │   │       │       index.js
+│   │   │       │       index.js.map
+│   │   │       │       metadata.d.ts
+│   │   │       │       metadata.js
+│   │   │       │       metadata.js.map
+│   │   │       │       nullable.d.ts
+│   │   │       │       nullable.js
+│   │   │       │       nullable.js.map
+│   │   │       │       optionalProperties.d.ts
+│   │   │       │       optionalProperties.js
+│   │   │       │       optionalProperties.js.map
+│   │   │       │       properties.d.ts
+│   │   │       │       properties.js
+│   │   │       │       properties.js.map
+│   │   │       │       ref.d.ts
+│   │   │       │       ref.js
+│   │   │       │       ref.js.map
+│   │   │       │       type.d.ts
+│   │   │       │       type.js
+│   │   │       │       type.js.map
+│   │   │       │       union.d.ts
+│   │   │       │       union.js
+│   │   │       │       union.js.map
+│   │   │       │       values.d.ts
+│   │   │       │       values.js
+│   │   │       │       values.js.map
+│   │   │       │
+│   │   │       ├───unevaluated
+│   │   │       │       index.d.ts
+│   │   │       │       index.js
+│   │   │       │       index.js.map
+│   │   │       │       unevaluatedItems.d.ts
+│   │   │       │       unevaluatedItems.js
+│   │   │       │       unevaluatedItems.js.map
+│   │   │       │       unevaluatedProperties.d.ts
+│   │   │       │       unevaluatedProperties.js
+│   │   │       │       unevaluatedProperties.js.map
+│   │   │       │
+│   │   │       └───validation
+│   │   │               const.d.ts
+│   │   │               const.js
+│   │   │               const.js.map
+│   │   │               dependentRequired.d.ts
+│   │   │               dependentRequired.js
+│   │   │               dependentRequired.js.map
+│   │   │               enum.d.ts
+│   │   │               enum.js
+│   │   │               enum.js.map
+│   │   │               index.d.ts
+│   │   │               index.js
+│   │   │               index.js.map
+│   │   │               limitContains.d.ts
+│   │   │               limitContains.js
+│   │   │               limitContains.js.map
+│   │   │               limitItems.d.ts
+│   │   │               limitItems.js
+│   │   │               limitItems.js.map
+│   │   │               limitLength.d.ts
+│   │   │               limitLength.js
+│   │   │               limitLength.js.map
+│   │   │               limitNumber.d.ts
+│   │   │               limitNumber.js
+│   │   │               limitNumber.js.map
+│   │   │               limitProperties.d.ts
+│   │   │               limitProperties.js
+│   │   │               limitProperties.js.map
+│   │   │               multipleOf.d.ts
+│   │   │               multipleOf.js
+│   │   │               multipleOf.js.map
+│   │   │               pattern.d.ts
+│   │   │               pattern.js
+│   │   │               pattern.js.map
+│   │   │               required.d.ts
+│   │   │               required.js
+│   │   │               required.js.map
+│   │   │               uniqueItems.d.ts
+│   │   │               uniqueItems.js
+│   │   │               uniqueItems.js.map
+│   │   │
+│   │   └───lib
+│   │       │   2019.ts
+│   │       │   2020.ts
+│   │       │   ajv.ts
+│   │       │   core.ts
+│   │       │   jtd.ts
+│   │       │
+│   │       ├───compile
+│   │       │   │   errors.ts
+│   │       │   │   index.ts
+│   │       │   │   names.ts
+│   │       │   │   ref_error.ts
+│   │       │   │   resolve.ts
+│   │       │   │   rules.ts
+│   │       │   │   util.ts
+│   │       │   │
+│   │       │   ├───codegen
+│   │       │   │       code.ts
+│   │       │   │       index.ts
+│   │       │   │       scope.ts
+│   │       │   │
+│   │       │   ├───jtd
+│   │       │   │       parse.ts
+│   │       │   │       serialize.ts
+│   │       │   │       types.ts
+│   │       │   │
+│   │       │   └───validate
+│   │       │           applicability.ts
+│   │       │           boolSchema.ts
+│   │       │           dataType.ts
+│   │       │           defaults.ts
+│   │       │           index.ts
+│   │       │           keyword.ts
+│   │       │           subschema.ts
+│   │       │
+│   │       ├───refs
+│   │       │   │   data.json
+│   │       │   │   json-schema-draft-06.json
+│   │       │   │   json-schema-draft-07.json
+│   │       │   │   json-schema-secure.json
+│   │       │   │   jtd-schema.ts
+│   │       │   │
+│   │       │   ├───json-schema-2019-09
+│   │       │   │   │   index.ts
+│   │       │   │   │   schema.json
+│   │       │   │   │
+│   │       │   │   └───meta
+│   │       │   │           applicator.json
+│   │       │   │           content.json
+│   │       │   │           core.json
+│   │       │   │           format.json
+│   │       │   │           meta-data.json
+│   │       │   │           validation.json
+│   │       │   │
+│   │       │   └───json-schema-2020-12
+│   │       │       │   index.ts
+│   │       │       │   schema.json
+│   │       │       │
+│   │       │       └───meta
+│   │       │               applicator.json
+│   │       │               content.json
+│   │       │               core.json
+│   │       │               format-annotation.json
+│   │       │               meta-data.json
+│   │       │               unevaluated.json
+│   │       │               validation.json
+│   │       │
+│   │       ├───runtime
+│   │       │       equal.ts
+│   │       │       parseJson.ts
+│   │       │       quote.ts
+│   │       │       re2.ts
+│   │       │       timestamp.ts
+│   │       │       ucs2length.ts
+│   │       │       uri.ts
+│   │       │       validation_error.ts
+│   │       │
+│   │       ├───standalone
+│   │       │       index.ts
+│   │       │       instance.ts
+│   │       │
+│   │       ├───types
+│   │       │       index.ts
+│   │       │       json-schema.ts
+│   │       │       jtd-schema.ts
+│   │       │
+│   │       └───vocabularies
+│   │           │   code.ts
+│   │           │   draft2020.ts
+│   │           │   draft7.ts
+│   │           │   errors.ts
+│   │           │   metadata.ts
+│   │           │   next.ts
+│   │           │
+│   │           ├───applicator
+│   │           │       additionalItems.ts
+│   │           │       additionalProperties.ts
+│   │           │       allOf.ts
+│   │           │       anyOf.ts
+│   │           │       contains.ts
+│   │           │       dependencies.ts
+│   │           │       dependentSchemas.ts
+│   │           │       if.ts
+│   │           │       index.ts
+│   │           │       items.ts
+│   │           │       items2020.ts
+│   │           │       not.ts
+│   │           │       oneOf.ts
+│   │           │       patternProperties.ts
+│   │           │       prefixItems.ts
+│   │           │       properties.ts
+│   │           │       propertyNames.ts
+│   │           │       thenElse.ts
+│   │           │
+│   │           ├───core
+│   │           │       id.ts
+│   │           │       index.ts
+│   │           │       ref.ts
+│   │           │
+│   │           ├───discriminator
+│   │           │       index.ts
+│   │           │       types.ts
+│   │           │
+│   │           ├───dynamic
+│   │           │       dynamicAnchor.ts
+│   │           │       dynamicRef.ts
+│   │           │       index.ts
+│   │           │       recursiveAnchor.ts
+│   │           │       recursiveRef.ts
+│   │           │
+│   │           ├───format
+│   │           │       format.ts
+│   │           │       index.ts
+│   │           │
+│   │           ├───jtd
+│   │           │       discriminator.ts
+│   │           │       elements.ts
+│   │           │       enum.ts
+│   │           │       error.ts
+│   │           │       index.ts
+│   │           │       metadata.ts
+│   │           │       nullable.ts
+│   │           │       optionalProperties.ts
+│   │           │       properties.ts
+│   │           │       ref.ts
+│   │           │       type.ts
+│   │           │       union.ts
+│   │           │       values.ts
+│   │           │
+│   │           ├───unevaluated
+│   │           │       index.ts
+│   │           │       unevaluatedItems.ts
+│   │           │       unevaluatedProperties.ts
+│   │           │
+│   │           └───validation
+│   │                   const.ts
+│   │                   dependentRequired.ts
+│   │                   enum.ts
+│   │                   index.ts
+│   │                   limitContains.ts
+│   │                   limitItems.ts
+│   │                   limitLength.ts
+│   │                   limitNumber.ts
+│   │                   limitProperties.ts
+│   │                   multipleOf.ts
+│   │                   pattern.ts
+│   │                   required.ts
+│   │                   uniqueItems.ts
+│   │
+│   ├───ansi-regex
+│   │       index.d.ts
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───ansi-styles
+│   │       index.d.ts
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───argparse
+│   │   │   argparse.js
+│   │   │   CHANGELOG.md
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───lib
+│   │           sub.js
+│   │           textwrap.js
+│   │
+│   ├───astral-regex
+│   │       index.d.ts
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───balanced-match
+│   │       CODE_OF_CONDUCT.md
+│   │       index.js
+│   │       LICENSE.md
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───braces
+│   │   │   index.js
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───lib
+│   │           compile.js
+│   │           constants.js
+│   │           expand.js
+│   │           parse.js
+│   │           stringify.js
+│   │           utils.js
+│   │
+│   ├───cacheable
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───dist
+│   │           index.cjs
+│   │           index.d.cts
+│   │           index.d.ts
+│   │           index.js
+│   │
+│   ├───callsites
+│   │       index.d.ts
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───color-convert
+│   │       CHANGELOG.md
+│   │       conversions.js
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │       route.js
+│   │
+│   ├───color-name
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───colord
+│   │   │   CHANGELOG.md
+│   │   │   colord.d.ts
+│   │   │   constants.d.ts
+│   │   │   extend.d.ts
+│   │   │   helpers.d.ts
+│   │   │   index.d.ts
+│   │   │   index.js
+│   │   │   index.mjs
+│   │   │   LICENSE.md
+│   │   │   package.json
+│   │   │   parse.d.ts
+│   │   │   random.d.ts
+│   │   │   README.md
+│   │   │   types.d.ts
+│   │   │
+│   │   └───plugins
+│   │           a11y.d.ts
+│   │           a11y.js
+│   │           a11y.mjs
+│   │           cmyk.d.ts
+│   │           cmyk.js
+│   │           cmyk.mjs
+│   │           harmonies.d.ts
+│   │           harmonies.js
+│   │           harmonies.mjs
+│   │           hwb.d.ts
+│   │           hwb.js
+│   │           hwb.mjs
+│   │           lab.d.ts
+│   │           lab.js
+│   │           lab.mjs
+│   │           lch.d.ts
+│   │           lch.js
+│   │           lch.mjs
+│   │           minify.d.ts
+│   │           minify.js
+│   │           minify.mjs
+│   │           mix.d.ts
+│   │           mix.js
+│   │           mix.mjs
+│   │           names.d.ts
+│   │           names.js
+│   │           names.mjs
+│   │           xyz.d.ts
+│   │           xyz.js
+│   │           xyz.mjs
+│   │
+│   ├───cosmiconfig
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───dist
+│   │           cacheWrapper.d.ts
+│   │           cacheWrapper.d.ts.map
+│   │           cacheWrapper.js
+│   │           cacheWrapper.js.map
+│   │           canUseDynamicImport.d.ts
+│   │           canUseDynamicImport.d.ts.map
+│   │           canUseDynamicImport.js
+│   │           canUseDynamicImport.js.map
+│   │           defaults.d.ts
+│   │           defaults.d.ts.map
+│   │           defaults.js
+│   │           defaults.js.map
+│   │           Explorer.d.ts
+│   │           Explorer.d.ts.map
+│   │           Explorer.js
+│   │           Explorer.js.map
+│   │           ExplorerBase.d.ts
+│   │           ExplorerBase.d.ts.map
+│   │           ExplorerBase.js
+│   │           ExplorerBase.js.map
+│   │           ExplorerSync.d.ts
+│   │           ExplorerSync.d.ts.map
+│   │           ExplorerSync.js
+│   │           ExplorerSync.js.map
+│   │           getDirectory.d.ts
+│   │           getDirectory.d.ts.map
+│   │           getDirectory.js
+│   │           getDirectory.js.map
+│   │           getPropertyByPath.d.ts
+│   │           getPropertyByPath.d.ts.map
+│   │           getPropertyByPath.js
+│   │           getPropertyByPath.js.map
+│   │           index.d.ts
+│   │           index.d.ts.map
+│   │           index.js
+│   │           index.js.map
+│   │           loaders.d.ts
+│   │           loaders.d.ts.map
+│   │           loaders.js
+│   │           loaders.js.map
+│   │           merge.d.ts
+│   │           merge.d.ts.map
+│   │           merge.js
+│   │           merge.js.map
+│   │           readFile.d.ts
+│   │           readFile.d.ts.map
+│   │           readFile.js
+│   │           readFile.js.map
+│   │           types.d.ts
+│   │           types.d.ts.map
+│   │           types.js
+│   │           types.js.map
+│   │           util.d.ts
+│   │           util.d.ts.map
+│   │           util.js
+│   │           util.js.map
+│   │
+│   ├───css-functions-list
+│   │   │   CHANGELOG.md
+│   │   │   LICENSE.md
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───dist
+│   │           index.cjs
+│   │           index.cjs.map
+│   │           index.d.ts
+│   │           index.d.ts.map
+│   │           index.js
+│   │           index.js.map
+│   │           index.json
+│   │
+│   ├───css-tree
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   ├───cjs
+│   │   │   │   data-patch.cjs
+│   │   │   │   data.cjs
+│   │   │   │   index.cjs
+│   │   │   │   version.cjs
+│   │   │   │
+│   │   │   ├───convertor
+│   │   │   │       create.cjs
+│   │   │   │       index.cjs
+│   │   │   │
+│   │   │   ├───definition-syntax
+│   │   │   │       generate.cjs
+│   │   │   │       index.cjs
+│   │   │   │       parse.cjs
+│   │   │   │       scanner.cjs
+│   │   │   │       SyntaxError.cjs
+│   │   │   │       tokenizer.cjs
+│   │   │   │       walk.cjs
+│   │   │   │
+│   │   │   ├───generator
+│   │   │   │       create.cjs
+│   │   │   │       index.cjs
+│   │   │   │       sourceMap.cjs
+│   │   │   │       token-before.cjs
+│   │   │   │
+│   │   │   ├───lexer
+│   │   │   │       error.cjs
+│   │   │   │       generic-an-plus-b.cjs
+│   │   │   │       generic-const.cjs
+│   │   │   │       generic-urange.cjs
+│   │   │   │       generic.cjs
+│   │   │   │       index.cjs
+│   │   │   │       Lexer.cjs
+│   │   │   │       match-graph.cjs
+│   │   │   │       match.cjs
+│   │   │   │       prepare-tokens.cjs
+│   │   │   │       search.cjs
+│   │   │   │       structure.cjs
+│   │   │   │       trace.cjs
+│   │   │   │       units.cjs
+│   │   │   │
+│   │   │   ├───parser
+│   │   │   │       create.cjs
+│   │   │   │       index.cjs
+│   │   │   │       parse-selector.cjs
+│   │   │   │       sequence.cjs
+│   │   │   │       SyntaxError.cjs
+│   │   │   │
+│   │   │   ├───syntax
+│   │   │   │   │   create.cjs
+│   │   │   │   │   index.cjs
+│   │   │   │   │
+│   │   │   │   ├───atrule
+│   │   │   │   │       container.cjs
+│   │   │   │   │       font-face.cjs
+│   │   │   │   │       import.cjs
+│   │   │   │   │       index.cjs
+│   │   │   │   │       layer.cjs
+│   │   │   │   │       media.cjs
+│   │   │   │   │       nest.cjs
+│   │   │   │   │       page.cjs
+│   │   │   │   │       scope.cjs
+│   │   │   │   │       starting-style.cjs
+│   │   │   │   │       supports.cjs
+│   │   │   │   │
+│   │   │   │   ├───config
+│   │   │   │   │       generator.cjs
+│   │   │   │   │       lexer.cjs
+│   │   │   │   │       mix.cjs
+│   │   │   │   │       parser-selector.cjs
+│   │   │   │   │       parser.cjs
+│   │   │   │   │       walker.cjs
+│   │   │   │   │
+│   │   │   │   ├───function
+│   │   │   │   │       expression.cjs
+│   │   │   │   │       var.cjs
+│   │   │   │   │
+│   │   │   │   ├───node
+│   │   │   │   │   │   AnPlusB.cjs
+│   │   │   │   │   │   Atrule.cjs
+│   │   │   │   │   │   AtrulePrelude.cjs
+│   │   │   │   │   │   AttributeSelector.cjs
+│   │   │   │   │   │   Block.cjs
+│   │   │   │   │   │   Brackets.cjs
+│   │   │   │   │   │   CDC.cjs
+│   │   │   │   │   │   CDO.cjs
+│   │   │   │   │   │   ClassSelector.cjs
+│   │   │   │   │   │   Combinator.cjs
+│   │   │   │   │   │   Comment.cjs
+│   │   │   │   │   │   Condition.cjs
+│   │   │   │   │   │   Declaration.cjs
+│   │   │   │   │   │   DeclarationList.cjs
+│   │   │   │   │   │   Dimension.cjs
+│   │   │   │   │   │   Feature.cjs
+│   │   │   │   │   │   FeatureFunction.cjs
+│   │   │   │   │   │   FeatureRange.cjs
+│   │   │   │   │   │   Function.cjs
+│   │   │   │   │   │   GeneralEnclosed.cjs
+│   │   │   │   │   │   Hash.cjs
+│   │   │   │   │   │   Identifier.cjs
+│   │   │   │   │   │   IdSelector.cjs
+│   │   │   │   │   │   index-generate.cjs
+│   │   │   │   │   │   index-parse-selector.cjs
+│   │   │   │   │   │   index-parse.cjs
+│   │   │   │   │   │   index.cjs
+│   │   │   │   │   │   Layer.cjs
+│   │   │   │   │   │   LayerList.cjs
+│   │   │   │   │   │   LayerName.cjs
+│   │   │   │   │   │   LayerNameList.cjs
+│   │   │   │   │   │   MediaCondition.cjs
+│   │   │   │   │   │   MediaFeature.cjs
+│   │   │   │   │   │   MediaFeatureRange.cjs
+│   │   │   │   │   │   MediaQuery.cjs
+│   │   │   │   │   │   MediaQueryList.cjs
+│   │   │   │   │   │   NestingSelector.cjs
+│   │   │   │   │   │   Nth.cjs
+│   │   │   │   │   │   Number.cjs
+│   │   │   │   │   │   Operator.cjs
+│   │   │   │   │   │   Parentheses.cjs
+│   │   │   │   │   │   Percentage.cjs
+│   │   │   │   │   │   PseudoClassSelector.cjs
+│   │   │   │   │   │   PseudoElementSelector.cjs
+│   │   │   │   │   │   Ratio.cjs
+│   │   │   │   │   │   Raw.cjs
+│   │   │   │   │   │   Rule.cjs
+│   │   │   │   │   │   Scope.cjs
+│   │   │   │   │   │   Selector.cjs
+│   │   │   │   │   │   SelectorList.cjs
+│   │   │   │   │   │   String.cjs
+│   │   │   │   │   │   StyleSheet.cjs
+│   │   │   │   │   │   SupportsDeclaration.cjs
+│   │   │   │   │   │   SupportsFeature.cjs
+│   │   │   │   │   │   TypeSelector.cjs
+│   │   │   │   │   │   UnicodeRange.cjs
+│   │   │   │   │   │   Url.cjs
+│   │   │   │   │   │   Value.cjs
+│   │   │   │   │   │   WhiteSpace.cjs
+│   │   │   │   │   │
+│   │   │   │   │   └───common
+│   │   │   │   │           feature-range.cjs
+│   │   │   │   │           feature.cjs
+│   │   │   │   │
+│   │   │   │   ├───pseudo
+│   │   │   │   │       index.cjs
+│   │   │   │   │       lang.cjs
+│   │   │   │   │
+│   │   │   │   └───scope
+│   │   │   │           atrulePrelude.cjs
+│   │   │   │           default.cjs
+│   │   │   │           index.cjs
+│   │   │   │           selector.cjs
+│   │   │   │           value.cjs
+│   │   │   │
+│   │   │   ├───tokenizer
+│   │   │   │       adopt-buffer.cjs
+│   │   │   │       char-code-definitions.cjs
+│   │   │   │       index.cjs
+│   │   │   │       names.cjs
+│   │   │   │       OffsetToLocation.cjs
+│   │   │   │       TokenStream.cjs
+│   │   │   │       types.cjs
+│   │   │   │       utils.cjs
+│   │   │   │
+│   │   │   ├───utils
+│   │   │   │       clone.cjs
+│   │   │   │       create-custom-error.cjs
+│   │   │   │       ident.cjs
+│   │   │   │       index.cjs
+│   │   │   │       List.cjs
+│   │   │   │       names.cjs
+│   │   │   │       string.cjs
+│   │   │   │       url.cjs
+│   │   │   │
+│   │   │   └───walker
+│   │   │           create.cjs
+│   │   │           index.cjs
+│   │   │
+│   │   ├───data
+│   │   │       patch.json
+│   │   │
+│   │   ├───dist
+│   │   │       csstree.esm.js
+│   │   │       csstree.js
+│   │   │       data.cjs
+│   │   │       data.js
+│   │   │       version.cjs
+│   │   │       version.js
+│   │   │
+│   │   └───lib
+│   │       │   data-patch.js
+│   │       │   data.js
+│   │       │   index.js
+│   │       │   version.js
+│   │       │
+│   │       ├───convertor
+│   │       │       create.js
+│   │       │       index.js
+│   │       │
+│   │       ├───definition-syntax
+│   │       │       generate.js
+│   │       │       index.js
+│   │       │       parse.js
+│   │       │       scanner.js
+│   │       │       SyntaxError.js
+│   │       │       walk.js
+│   │       │
+│   │       ├───generator
+│   │       │       create.js
+│   │       │       index.js
+│   │       │       sourceMap.js
+│   │       │       token-before.js
+│   │       │
+│   │       ├───lexer
+│   │       │       error.js
+│   │       │       generic-an-plus-b.js
+│   │       │       generic-const.js
+│   │       │       generic-urange.js
+│   │       │       generic.js
+│   │       │       index.js
+│   │       │       Lexer.js
+│   │       │       match-graph.js
+│   │       │       match.js
+│   │       │       prepare-tokens.js
+│   │       │       search.js
+│   │       │       structure.js
+│   │       │       trace.js
+│   │       │       units.js
+│   │       │
+│   │       ├───parser
+│   │       │       create.js
+│   │       │       index.js
+│   │       │       parse-selector.js
+│   │       │       sequence.js
+│   │       │       SyntaxError.js
+│   │       │
+│   │       ├───syntax
+│   │       │   │   create.js
+│   │       │   │   index.js
+│   │       │   │
+│   │       │   ├───atrule
+│   │       │   │       container.js
+│   │       │   │       font-face.js
+│   │       │   │       import.js
+│   │       │   │       index.js
+│   │       │   │       layer.js
+│   │       │   │       media.js
+│   │       │   │       nest.js
+│   │       │   │       page.js
+│   │       │   │       scope.js
+│   │       │   │       starting-style.js
+│   │       │   │       supports.js
+│   │       │   │
+│   │       │   ├───config
+│   │       │   │       generator.js
+│   │       │   │       lexer.js
+│   │       │   │       mix.js
+│   │       │   │       parser-selector.js
+│   │       │   │       parser.js
+│   │       │   │       walker.js
+│   │       │   │
+│   │       │   ├───function
+│   │       │   │       expression.js
+│   │       │   │       var.js
+│   │       │   │
+│   │       │   ├───node
+│   │       │   │       AnPlusB.js
+│   │       │   │       Atrule.js
+│   │       │   │       AtrulePrelude.js
+│   │       │   │       AttributeSelector.js
+│   │       │   │       Block.js
+│   │       │   │       Brackets.js
+│   │       │   │       CDC.js
+│   │       │   │       CDO.js
+│   │       │   │       ClassSelector.js
+│   │       │   │       Combinator.js
+│   │       │   │       Comment.js
+│   │       │   │       Condition.js
+│   │       │   │       Declaration.js
+│   │       │   │       DeclarationList.js
+│   │       │   │       Dimension.js
+│   │       │   │       Feature.js
+│   │       │   │       FeatureFunction.js
+│   │       │   │       FeatureRange.js
+│   │       │   │       Function.js
+│   │       │   │       GeneralEnclosed.js
+│   │       │   │       Hash.js
+│   │       │   │       Identifier.js
+│   │       │   │       IdSelector.js
+│   │       │   │       index-generate.js
+│   │       │   │       index-parse-selector.js
+│   │       │   │       index-parse.js
+│   │       │   │       index.js
+│   │       │   │       Layer.js
+│   │       │   │       LayerList.js
+│   │       │   │       MediaQuery.js
+│   │       │   │       MediaQueryList.js
+│   │       │   │       NestingSelector.js
+│   │       │   │       Nth.js
+│   │       │   │       Number.js
+│   │       │   │       Operator.js
+│   │       │   │       Parentheses.js
+│   │       │   │       Percentage.js
+│   │       │   │       PseudoClassSelector.js
+│   │       │   │       PseudoElementSelector.js
+│   │       │   │       Ratio.js
+│   │       │   │       Raw.js
+│   │       │   │       Rule.js
+│   │       │   │       Scope.js
+│   │       │   │       Selector.js
+│   │       │   │       SelectorList.js
+│   │       │   │       String.js
+│   │       │   │       StyleSheet.js
+│   │       │   │       SupportsDeclaration.js
+│   │       │   │       TypeSelector.js
+│   │       │   │       UnicodeRange.js
+│   │       │   │       Url.js
+│   │       │   │       Value.js
+│   │       │   │       WhiteSpace.js
+│   │       │   │
+│   │       │   ├───pseudo
+│   │       │   │       index.js
+│   │       │   │       lang.js
+│   │       │   │
+│   │       │   └───scope
+│   │       │           atrulePrelude.js
+│   │       │           default.js
+│   │       │           index.js
+│   │       │           selector.js
+│   │       │           value.js
+│   │       │
+│   │       ├───tokenizer
+│   │       │       adopt-buffer.js
+│   │       │       char-code-definitions.js
+│   │       │       index.js
+│   │       │       names.js
+│   │       │       OffsetToLocation.js
+│   │       │       TokenStream.js
+│   │       │       types.js
+│   │       │       utils.js
+│   │       │
+│   │       ├───utils
+│   │       │       clone.js
+│   │       │       create-custom-error.js
+│   │       │       ident.js
+│   │       │       index.js
+│   │       │       List.js
+│   │       │       names.js
+│   │       │       string.js
+│   │       │       url.js
+│   │       │
+│   │       └───walker
+│   │               create.js
+│   │               index.js
+│   │
+│   ├───cssesc
+│   │   │   cssesc.js
+│   │   │   LICENSE-MIT.txt
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   ├───bin
+│   │   │       cssesc
+│   │   │
+│   │   └───man
+│   │           cssesc.1
+│   │
+│   ├───debug
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───src
+│   │           browser.js
+│   │           common.js
+│   │           index.js
+│   │           node.js
+│   │
+│   ├───dotenv
+│   │   │   CHANGELOG.md
+│   │   │   config.d.ts
+│   │   │   config.js
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README-es.md
+│   │   │   README.md
+│   │   │   SECURITY.md
+│   │   │
+│   │   └───lib
+│   │           cli-options.js
+│   │           env-options.js
+│   │           main.d.ts
+│   │           main.js
+│   │
+│   ├───emoji-regex
+│   │   │   index.d.ts
+│   │   │   index.js
+│   │   │   LICENSE-MIT.txt
+│   │   │   package.json
+│   │   │   README.md
+│   │   │   text.js
+│   │   │
+│   │   └───es2015
+│   │           index.js
+│   │           text.js
+│   │
+│   ├───env-paths
+│   │       index.d.ts
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───error-ex
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───fast-deep-equal
+│   │   │   index.d.ts
+│   │   │   index.js
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   react.d.ts
+│   │   │   react.js
+│   │   │   README.md
+│   │   │
+│   │   └───es6
+│   │           index.d.ts
+│   │           index.js
+│   │           react.d.ts
+│   │           react.js
+│   │
+│   ├───fast-glob
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───out
+│   │       │   index.d.ts
+│   │       │   index.js
+│   │       │   settings.d.ts
+│   │       │   settings.js
+│   │       │
+│   │       ├───managers
+│   │       │       tasks.d.ts
+│   │       │       tasks.js
+│   │       │
+│   │       ├───providers
+│   │       │   │   async.d.ts
+│   │       │   │   async.js
+│   │       │   │   provider.d.ts
+│   │       │   │   provider.js
+│   │       │   │   stream.d.ts
+│   │       │   │   stream.js
+│   │       │   │   sync.d.ts
+│   │       │   │   sync.js
+│   │       │   │
+│   │       │   ├───filters
+│   │       │   │       deep.d.ts
+│   │       │   │       deep.js
+│   │       │   │       entry.d.ts
+│   │       │   │       entry.js
+│   │       │   │       error.d.ts
+│   │       │   │       error.js
+│   │       │   │
+│   │       │   ├───matchers
+│   │       │   │       matcher.d.ts
+│   │       │   │       matcher.js
+│   │       │   │       partial.d.ts
+│   │       │   │       partial.js
+│   │       │   │
+│   │       │   └───transformers
+│   │       │           entry.d.ts
+│   │       │           entry.js
+│   │       │
+│   │       ├───readers
+│   │       │       async.d.ts
+│   │       │       async.js
+│   │       │       reader.d.ts
+│   │       │       reader.js
+│   │       │       stream.d.ts
+│   │       │       stream.js
+│   │       │       sync.d.ts
+│   │       │       sync.js
+│   │       │
+│   │       ├───types
+│   │       │       index.d.ts
+│   │       │       index.js
+│   │       │
+│   │       └───utils
+│   │               array.d.ts
+│   │               array.js
+│   │               errno.d.ts
+│   │               errno.js
+│   │               fs.d.ts
+│   │               fs.js
+│   │               index.d.ts
+│   │               index.js
+│   │               path.d.ts
+│   │               path.js
+│   │               pattern.d.ts
+│   │               pattern.js
+│   │               stream.d.ts
+│   │               stream.js
+│   │               string.d.ts
+│   │               string.js
+│   │
+│   ├───fast-uri
+│   │   │   .gitattributes
+│   │   │   eslint.config.js
+│   │   │   index.js
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │   tsconfig.json
+│   │   │
+│   │   ├───.github
+│   │   │   │   .stale.yml
+│   │   │   │   dependabot.yml
+│   │   │   │   tests_checker.yml
+│   │   │   │
+│   │   │   └───workflows
+│   │   │           ci.yml
+│   │   │           package-manager-ci.yml
+│   │   │
+│   │   ├───benchmark
+│   │   │       benchmark.mjs
+│   │   │       equal.mjs
+│   │   │       non-simple-domain.mjs
+│   │   │       package.json
+│   │   │       string-array-to-hex-stripped.mjs
+│   │   │       ws-is-secure.mjs
+│   │   │
+│   │   ├───lib
+│   │   │       schemes.js
+│   │   │       utils.js
+│   │   │
+│   │   ├───test
+│   │   │   │   ajv.test.js
+│   │   │   │   equal.test.js
+│   │   │   │   parse.test.js
+│   │   │   │   resolve.test.js
+│   │   │   │   rfc-3986.test.js
+│   │   │   │   serialize.test.js
+│   │   │   │   uri-js-compatibility.test.js
+│   │   │   │   uri-js.test.js
+│   │   │   │   util.test.js
+│   │   │   │
+│   │   │   └───fixtures
+│   │   │           uri-js-parse.json
+│   │   │           uri-js-serialize.json
+│   │   │
+│   │   └───types
+│   │           index.d.ts
+│   │           index.test-d.ts
+│   │
+│   ├───fastest-levenshtein
+│   │   │   .eslintrc.json
+│   │   │   .prettierrc
+│   │   │   .travis.yml
+│   │   │   bench.js
+│   │   │   LICENSE.md
+│   │   │   mod.d.ts
+│   │   │   mod.js
+│   │   │   package.json
+│   │   │   README.md
+│   │   │   test.js
+│   │   │   test.ts
+│   │   │
+│   │   └───esm
+│   │           mod.d.ts
+│   │           mod.d.ts.map
+│   │           mod.js
+│   │
+│   ├───fastq
+│   │   │   bench.js
+│   │   │   eslint.config.js
+│   │   │   example.js
+│   │   │   example.mjs
+│   │   │   index.d.ts
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   queue.js
+│   │   │   README.md
+│   │   │   SECURITY.md
+│   │   │
+│   │   └───test
+│   │           example.ts
+│   │           promise.js
+│   │           test.js
+│   │           tsconfig.json
+│   │
+│   ├───file-entry-cache
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───dist
+│   │           index.cjs
+│   │           index.d.cts
+│   │           index.d.ts
+│   │           index.js
+│   │
+│   ├───fill-range
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───flat-cache
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───dist
+│   │           index.cjs
+│   │           index.d.cts
+│   │           index.d.ts
+│   │           index.js
+│   │
+│   ├───flatted
+│   │   │   es.js
+│   │   │   esm.js
+│   │   │   index.js
+│   │   │   LICENSE
+│   │   │   min.js
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   ├───cjs
+│   │   │       index.js
+│   │   │       package.json
+│   │   │
+│   │   ├───esm
+│   │   │       index.js
+│   │   │
+│   │   ├───php
+│   │   │       flatted.php
+│   │   │
+│   │   ├───python
+│   │   │       flatted.py
+│   │   │
+│   │   └───types
+│   │           index.d.ts
+│   │
+│   ├───get-east-asian-width
+│   │       index.d.ts
+│   │       index.js
+│   │       license
+│   │       lookup.js
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───glob-parent
+│   │       CHANGELOG.md
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───global-modules
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───global-prefix
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───globby
+│   │       ignore.js
+│   │       index.d.ts
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │       utilities.js
+│   │
+│   ├───globjoin
+│   │       CHANGELOG.md
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───has-flag
+│   │       index.d.ts
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───hashery
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───dist
+│   │       ├───browser
+│   │       │       index.global.js
+│   │       │       index.global.js.map
+│   │       │       index.js
+│   │       │       index.js.map
+│   │       │
+│   │       └───node
+│   │               index.cjs
+│   │               index.d.cts
+│   │               index.d.ts
+│   │               index.js
+│   │
+│   ├───hookified
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───dist
+│   │       ├───browser
+│   │       │       index.global.js
+│   │       │       index.global.js.map
+│   │       │       index.js
+│   │       │       index.js.map
+│   │       │
+│   │       └───node
+│   │               index.cjs
+│   │               index.d.cts
+│   │               index.d.ts
+│   │               index.js
+│   │
+│   ├───html-tags
+│   │       html-tags-void.d.ts
+│   │       html-tags-void.json
+│   │       html-tags.d.ts
+│   │       html-tags.json
+│   │       index.d.ts
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───ignore
+│   │       index.d.ts
+│   │       index.js
+│   │       legacy.js
+│   │       LICENSE-MIT
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───import-fresh
+│   │       index.d.ts
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───import-meta-resolve
+│   │   │   index.d.ts
+│   │   │   index.d.ts.map
+│   │   │   index.js
+│   │   │   license
+│   │   │   package.json
+│   │   │   readme.md
+│   │   │
+│   │   └───lib
+│   │           errors.d.ts
+│   │           errors.d.ts.map
+│   │           errors.js
+│   │           get-format.d.ts
+│   │           get-format.d.ts.map
+│   │           get-format.js
+│   │           package-json-reader.d.ts
+│   │           package-json-reader.d.ts.map
+│   │           package-json-reader.js
+│   │           resolve.d.ts
+│   │           resolve.d.ts.map
+│   │           resolve.js
+│   │           utils.d.ts
+│   │           utils.d.ts.map
+│   │           utils.js
+│   │
+│   ├───imurmurhash
+│   │       imurmurhash.js
+│   │       imurmurhash.min.js
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───ini
+│   │       ini.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───is-arrayish
+│   │       .editorconfig
+│   │       .istanbul.yml
+│   │       .npmignore
+│   │       .travis.yml
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───is-extglob
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───is-fullwidth-code-point
+│   │       index.d.ts
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───is-glob
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───is-number
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───is-path-inside
+│   │       index.d.ts
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───is-plain-object
+│   │   │   is-plain-object.d.ts
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───dist
+│   │           is-plain-object.js
+│   │           is-plain-object.mjs
+│   │
+│   ├───isexe
+│   │   │   .npmignore
+│   │   │   index.js
+│   │   │   LICENSE
+│   │   │   mode.js
+│   │   │   package.json
+│   │   │   README.md
+│   │   │   windows.js
+│   │   │
+│   │   └───test
+│   │           basic.js
+│   │
+│   ├───js-tokens
+│   │       CHANGELOG.md
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───js-yaml
+│   │   │   index.js
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   ├───bin
+│   │   │       js-yaml.js
+│   │   │
+│   │   ├───dist
+│   │   │       js-yaml.js
+│   │   │       js-yaml.min.js
+│   │   │       js-yaml.mjs
+│   │   │
+│   │   └───lib
+│   │       │   common.js
+│   │       │   dumper.js
+│   │       │   exception.js
+│   │       │   loader.js
+│   │       │   schema.js
+│   │       │   snippet.js
+│   │       │   type.js
+│   │       │
+│   │       ├───schema
+│   │       │       core.js
+│   │       │       default.js
+│   │       │       failsafe.js
+│   │       │       json.js
+│   │       │
+│   │       └───type
+│   │               binary.js
+│   │               bool.js
+│   │               float.js
+│   │               int.js
+│   │               map.js
+│   │               merge.js
+│   │               null.js
+│   │               omap.js
+│   │               pairs.js
+│   │               seq.js
+│   │               set.js
+│   │               str.js
+│   │               timestamp.js
+│   │
+│   ├───json-parse-even-better-errors
+│   │       CHANGELOG.md
+│   │       index.js
+│   │       LICENSE.md
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───json-schema-traverse
+│   │   │   .eslintrc.yml
+│   │   │   index.d.ts
+│   │   │   index.js
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   ├───.github
+│   │   │   │   FUNDING.yml
+│   │   │   │
+│   │   │   └───workflows
+│   │   │           build.yml
+│   │   │           publish.yml
+│   │   │
+│   │   └───spec
+│   │       │   .eslintrc.yml
+│   │       │   index.spec.js
+│   │       │
+│   │       └───fixtures
+│   │               schema.js
+│   │
+│   ├───keyv
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───dist
+│   │           index.cjs
+│   │           index.d.cts
+│   │           index.d.ts
+│   │           index.js
+│   │
+│   ├───kind-of
+│   │       CHANGELOG.md
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───known-css-properties
+│   │   │   .nvmrc
+│   │   │   index.d.ts
+│   │   │   index.js
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───data
+│   │           all.json
+│   │
+│   ├───lines-and-columns
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───build
+│   │           index.d.ts
+│   │           index.js
+│   │
+│   ├───lodash.truncate
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───mathml-tag-names
+│   │       index.d.ts
+│   │       index.d.ts.map
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───mdn-data
+│   │   │   index.js
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   ├───api
+│   │   │       index.js
+│   │   │       inheritance.json
+│   │   │       inheritance.schema.json
+│   │   │
+│   │   ├───css
+│   │   │       at-rules.json
+│   │   │       at-rules.schema.json
+│   │   │       definitions.json
+│   │   │       functions.json
+│   │   │       functions.schema.json
+│   │   │       index.js
+│   │   │       properties.json
+│   │   │       properties.schema.json
+│   │   │       selectors.json
+│   │   │       selectors.schema.json
+│   │   │       syntaxes.json
+│   │   │       syntaxes.schema.json
+│   │   │       types.json
+│   │   │       types.schema.json
+│   │   │       units.json
+│   │   │       units.schema.json
+│   │   │
+│   │   └───l10n
+│   │           css.json
+│   │           index.js
+│   │
+│   ├───meow
+│   │   │   license
+│   │   │   package.json
+│   │   │   readme.md
+│   │   │
+│   │   └───build
+│   │           dependencies.js
+│   │           index.d.ts
+│   │           index.js
+│   │           licenses.md
+│   │           options.js
+│   │           parser.js
+│   │           utils.js
+│   │           validate.js
+│   │
+│   ├───merge2
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───micromatch
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───ms
+│   │       index.js
+│   │       license.md
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───nanoid
+│   │   │   index.browser.cjs
+│   │   │   index.browser.js
+│   │   │   index.cjs
+│   │   │   index.d.cts
+│   │   │   index.d.ts
+│   │   │   index.js
+│   │   │   LICENSE
+│   │   │   nanoid.js
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   ├───async
+│   │   │       index.browser.cjs
+│   │   │       index.browser.js
+│   │   │       index.cjs
+│   │   │       index.d.ts
+│   │   │       index.js
+│   │   │       index.native.js
+│   │   │       package.json
+│   │   │
+│   │   ├───bin
+│   │   │       nanoid.cjs
+│   │   │
+│   │   ├───non-secure
+│   │   │       index.cjs
+│   │   │       index.d.ts
+│   │   │       index.js
+│   │   │       package.json
+│   │   │
+│   │   └───url-alphabet
+│   │           index.cjs
+│   │           index.js
+│   │           package.json
+│   │
+│   ├───normalize-path
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───parent-module
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───parse-json
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───picocolors
+│   │       LICENSE
+│   │       package.json
+│   │       picocolors.browser.js
+│   │       picocolors.d.ts
+│   │       picocolors.js
+│   │       README.md
+│   │       types.d.ts
+│   │
+│   ├───picomatch
+│   │   │   CHANGELOG.md
+│   │   │   index.js
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───lib
+│   │           constants.js
+│   │           parse.js
+│   │           picomatch.js
+│   │           scan.js
+│   │           utils.js
+│   │
+│   ├───postcss
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───lib
+│   │           at-rule.d.ts
+│   │           at-rule.js
+│   │           comment.d.ts
+│   │           comment.js
+│   │           container.d.ts
+│   │           container.js
+│   │           css-syntax-error.d.ts
+│   │           css-syntax-error.js
+│   │           declaration.d.ts
+│   │           declaration.js
+│   │           document.d.ts
+│   │           document.js
+│   │           fromJSON.d.ts
+│   │           fromJSON.js
+│   │           input.d.ts
+│   │           input.js
+│   │           lazy-result.d.ts
+│   │           lazy-result.js
+│   │           list.d.ts
+│   │           list.js
+│   │           map-generator.js
+│   │           no-work-result.d.ts
+│   │           no-work-result.js
+│   │           node.d.ts
+│   │           node.js
+│   │           parse.d.ts
+│   │           parse.js
+│   │           parser.js
+│   │           postcss.d.mts
+│   │           postcss.d.ts
+│   │           postcss.js
+│   │           postcss.mjs
+│   │           previous-map.d.ts
+│   │           previous-map.js
+│   │           processor.d.ts
+│   │           processor.js
+│   │           result.d.ts
+│   │           result.js
+│   │           root.d.ts
+│   │           root.js
+│   │           rule.d.ts
+│   │           rule.js
+│   │           stringifier.d.ts
+│   │           stringifier.js
+│   │           stringify.d.ts
+│   │           stringify.js
+│   │           symbols.js
+│   │           terminal-highlight.js
+│   │           tokenize.js
+│   │           warn-once.js
+│   │           warning.d.ts
+│   │           warning.js
+│   │
+│   ├───postcss-safe-parser
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───lib
+│   │           safe-parse.js
+│   │           safe-parser.js
+│   │
+│   ├───postcss-selector-parser
+│   │   │   API.md
+│   │   │   CHANGELOG.md
+│   │   │   LICENSE-MIT
+│   │   │   package.json
+│   │   │   postcss-selector-parser.d.ts
+│   │   │   README.md
+│   │   │
+│   │   └───dist
+│   │       │   index.js
+│   │       │   parser.js
+│   │       │   processor.js
+│   │       │   sortAscending.js
+│   │       │   tokenize.js
+│   │       │   tokenTypes.js
+│   │       │
+│   │       ├───selectors
+│   │       │       attribute.js
+│   │       │       className.js
+│   │       │       combinator.js
+│   │       │       comment.js
+│   │       │       constructors.js
+│   │       │       container.js
+│   │       │       guards.js
+│   │       │       id.js
+│   │       │       index.js
+│   │       │       namespace.js
+│   │       │       nesting.js
+│   │       │       node.js
+│   │       │       pseudo.js
+│   │       │       root.js
+│   │       │       selector.js
+│   │       │       string.js
+│   │       │       tag.js
+│   │       │       types.js
+│   │       │       universal.js
+│   │       │
+│   │       └───util
+│   │               ensureObject.js
+│   │               getProp.js
+│   │               index.js
+│   │               stripComments.js
+│   │               unesc.js
+│   │
+│   ├───postcss-value-parser
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───lib
+│   │           index.d.ts
+│   │           index.js
+│   │           parse.js
+│   │           stringify.js
+│   │           unit.js
+│   │           walk.js
+│   │
+│   ├───qified
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───dist
+│   │           index.cjs
+│   │           index.d.cts
+│   │           index.d.ts
+│   │           index.js
+│   │
+│   ├───queue-microtask
+│   │       index.d.ts
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───require-from-string
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───resolve-from
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───reusify
+│   │   │   eslint.config.js
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │   reusify.d.ts
+│   │   │   reusify.js
+│   │   │   SECURITY.md
+│   │   │   test.js
+│   │   │   tsconfig.json
+│   │   │
+│   │   ├───.github
+│   │   │   │   dependabot.yml
+│   │   │   │
+│   │   │   └───workflows
+│   │   │           ci.yml
+│   │   │
+│   │   └───benchmarks
+│   │           createNoCodeFunction.js
+│   │           fib.js
+│   │           reuseNoCodeFunction.js
+│   │
+│   ├───run-parallel
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───signal-exit
+│   │   │   LICENSE.txt
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───dist
+│   │       ├───cjs
+│   │       │       browser.d.ts
+│   │       │       browser.d.ts.map
+│   │       │       browser.js
+│   │       │       browser.js.map
+│   │       │       index.d.ts
+│   │       │       index.d.ts.map
+│   │       │       index.js
+│   │       │       index.js.map
+│   │       │       package.json
+│   │       │       signals.d.ts
+│   │       │       signals.d.ts.map
+│   │       │       signals.js
+│   │       │       signals.js.map
+│   │       │
+│   │       └───mjs
+│   │               browser.d.ts
+│   │               browser.d.ts.map
+│   │               browser.js
+│   │               browser.js.map
+│   │               index.d.ts
+│   │               index.d.ts.map
+│   │               index.js
+│   │               index.js.map
+│   │               package.json
+│   │               signals.d.ts
+│   │               signals.d.ts.map
+│   │               signals.js
+│   │               signals.js.map
+│   │
+│   ├───slash
+│   │       index.d.ts
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───slice-ansi
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───source-map-js
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │   source-map.d.ts
+│   │   │   source-map.js
+│   │   │
+│   │   └───lib
+│   │           array-set.js
+│   │           base64-vlq.js
+│   │           base64.js
+│   │           binary-search.js
+│   │           mapping-list.js
+│   │           quick-sort.js
+│   │           source-map-consumer.d.ts
+│   │           source-map-consumer.js
+│   │           source-map-generator.d.ts
+│   │           source-map-generator.js
+│   │           source-node.d.ts
+│   │           source-node.js
+│   │           util.js
+│   │
+│   ├───string-width
+│   │       index.d.ts
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───strip-ansi
+│   │       index.d.ts
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───stylelint
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   ├───bin
+│   │   │       stylelint.mjs
+│   │   │
+│   │   ├───lib
+│   │   │   │   assignDisabledRanges.mjs
+│   │   │   │   augmentConfig.mjs
+│   │   │   │   cli.mjs
+│   │   │   │   constants.mjs
+│   │   │   │   createPartialStylelintResult.mjs
+│   │   │   │   createPlugin.mjs
+│   │   │   │   createStylelint.mjs
+│   │   │   │   descriptionlessDisables.mjs
+│   │   │   │   getConfigForFile.mjs
+│   │   │   │   getPostcssResult.mjs
+│   │   │   │   index.mjs
+│   │   │   │   invalidScopeDisables.mjs
+│   │   │   │   isPathIgnored.mjs
+│   │   │   │   lintPostcssResult.mjs
+│   │   │   │   lintSource.mjs
+│   │   │   │   needlessDisables.mjs
+│   │   │   │   normalizeAllRuleSettings.mjs
+│   │   │   │   normalizeRuleSettings.mjs
+│   │   │   │   postcssPlugin.mjs
+│   │   │   │   prepareReturnValue.mjs
+│   │   │   │   printConfig.mjs
+│   │   │   │   reportDisables.mjs
+│   │   │   │   reportUnknownRuleNames.mjs
+│   │   │   │   resolveConfig.mjs
+│   │   │   │   standalone.mjs
+│   │   │   │   timing.mjs
+│   │   │   │   unscopedDisables.mjs
+│   │   │   │   validateDisableSettings.mjs
+│   │   │   │   writeOutputFile.mjs
+│   │   │   │
+│   │   │   ├───formatters
+│   │   │   │       calcSeverityCounts.mjs
+│   │   │   │       compactFormatter.mjs
+│   │   │   │       index.mjs
+│   │   │   │       jsonFormatter.mjs
+│   │   │   │       preprocessWarnings.mjs
+│   │   │   │       stringFormatter.mjs
+│   │   │   │       tapFormatter.mjs
+│   │   │   │       terminalLink.mjs
+│   │   │   │       unixFormatter.mjs
+│   │   │   │       verboseFormatter.mjs
+│   │   │   │
+│   │   │   ├───reference
+│   │   │   │       atKeywords.mjs
+│   │   │   │       functions.mjs
+│   │   │   │       keywords.mjs
+│   │   │   │       mediaFeatures.mjs
+│   │   │   │       mediaTypes.mjs
+│   │   │   │       prefixes.mjs
+│   │   │   │       properties.mjs
+│   │   │   │       selectors.mjs
+│   │   │   │       units.mjs
+│   │   │   │
+│   │   │   ├───rules
+│   │   │   │   │   index.mjs
+│   │   │   │   │
+│   │   │   │   ├───alpha-value-notation
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───annotation-no-unknown
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───at-rule-allowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───at-rule-descriptor-no-unknown
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───at-rule-descriptor-value-no-unknown
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───at-rule-disallowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───at-rule-empty-line-before
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───at-rule-no-deprecated
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───at-rule-no-unknown
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───at-rule-no-vendor-prefix
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───at-rule-prelude-no-invalid
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───at-rule-property-required-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───block-no-empty
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───block-no-redundant-nested-style-rules
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───color-function-alias-notation
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───color-function-notation
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───color-hex-alpha
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───color-hex-length
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───color-named
+│   │   │   │   │       colordUtils.mjs
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───color-no-hex
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───color-no-invalid-hex
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───comment-empty-line-before
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───comment-no-empty
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───comment-pattern
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───comment-whitespace-inside
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───comment-word-disallowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───container-name-pattern
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───custom-media-pattern
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───custom-property-empty-line-before
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───custom-property-no-missing-var-function
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───custom-property-pattern
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───declaration-block-no-duplicate-custom-properties
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───declaration-block-no-duplicate-properties
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───declaration-block-no-redundant-longhand-properties
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───declaration-block-no-shorthand-property-overrides
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───declaration-block-single-line-max-declarations
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───declaration-empty-line-before
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───declaration-no-important
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───declaration-property-max-values
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───declaration-property-unit-allowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───declaration-property-unit-disallowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───declaration-property-value-allowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───declaration-property-value-disallowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───declaration-property-value-keyword-no-deprecated
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───declaration-property-value-no-unknown
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───display-notation
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───font-family-name-quotes
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───font-family-no-duplicate-names
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───font-family-no-missing-generic-family-keyword
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───font-weight-notation
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───function-allowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───function-calc-no-unspaced-operator
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───function-disallowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───function-linear-gradient-no-nonstandard-direction
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───function-name-case
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───function-no-unknown
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───function-url-no-scheme-relative
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───function-url-quotes
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───function-url-scheme-allowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───function-url-scheme-disallowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───hue-degree-notation
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───import-notation
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───keyframe-block-no-duplicate-selectors
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───keyframe-declaration-no-important
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───keyframe-selector-notation
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───keyframes-name-pattern
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───layer-name-pattern
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───length-zero-no-unit
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───lightness-notation
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───max-nesting-depth
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───media-feature-name-allowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───media-feature-name-disallowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───media-feature-name-no-unknown
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───media-feature-name-no-vendor-prefix
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───media-feature-name-unit-allowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───media-feature-name-value-allowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───media-feature-name-value-no-unknown
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───media-feature-range-notation
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───media-query-no-invalid
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───media-type-no-deprecated
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───named-grid-areas-no-invalid
+│   │   │   │   │   │   index.mjs
+│   │   │   │   │   │
+│   │   │   │   │   └───utils
+│   │   │   │   │           findNotContiguousOrRectangular.mjs
+│   │   │   │   │
+│   │   │   │   ├───nesting-selector-no-missing-scoping-root
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───no-descending-specificity
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───no-duplicate-at-import-rules
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───no-duplicate-selectors
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───no-empty-source
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───no-invalid-double-slash-comments
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───no-invalid-position-at-import-rule
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───no-invalid-position-declaration
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───no-irregular-whitespace
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───no-unknown-animations
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───no-unknown-custom-media
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───no-unknown-custom-properties
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───number-max-precision
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───property-allowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───property-disallowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───property-no-deprecated
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───property-no-unknown
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───property-no-vendor-prefix
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───rule-empty-line-before
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───rule-nesting-at-rule-required-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───rule-selector-property-disallowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-anb-no-unmatchable
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-attribute-name-disallowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-attribute-operator-allowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-attribute-operator-disallowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-attribute-quotes
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-class-pattern
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-combinator-allowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-combinator-disallowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-disallowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-id-pattern
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-max-attribute
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-max-class
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-max-combinators
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-max-compound-selectors
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-max-id
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-max-pseudo-class
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-max-specificity
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-max-type
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-max-universal
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-nested-pattern
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-no-qualifying-type
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-no-vendor-prefix
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-not-notation
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-pseudo-class-allowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-pseudo-class-disallowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-pseudo-class-no-unknown
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-pseudo-element-allowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-pseudo-element-colon-notation
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-pseudo-element-disallowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-pseudo-element-no-unknown
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-type-case
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───selector-type-no-unknown
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───shorthand-property-no-redundant-values
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───string-no-newline
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───syntax-string-no-invalid
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───time-min-milliseconds
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───unit-allowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───unit-disallowed-list
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───unit-no-unknown
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   ├───value-keyword-case
+│   │   │   │   │       index.mjs
+│   │   │   │   │
+│   │   │   │   └───value-no-vendor-prefix
+│   │   │   │           index.mjs
+│   │   │   │
+│   │   │   └───utils
+│   │   │           addEmptyLineBefore.mjs
+│   │   │           addSemicolonForEditInfo.mjs
+│   │   │           appendRuleName.mjs
+│   │   │           arrayEqual.mjs
+│   │   │           beforeBlockString.mjs
+│   │   │           blockString.mjs
+│   │   │           blurInterpolation.mjs
+│   │   │           cachedImport.mjs
+│   │   │           checkAgainstRule.mjs
+│   │   │           checkInvalidCLIOptions.mjs
+│   │   │           configurationComment.mjs
+│   │   │           containsString.mjs
+│   │   │           createMapWithSet.mjs
+│   │   │           dynamicImport.mjs
+│   │   │           eachDeclarationBlock.mjs
+│   │   │           eachNodeUpToRoot.mjs
+│   │   │           emitWarning.mjs
+│   │   │           errors.mjs
+│   │   │           FileCache.mjs
+│   │   │           filterFilePaths.mjs
+│   │   │           findAnimationName.mjs
+│   │   │           findAtRuleContext.mjs
+│   │   │           findFontFamily.mjs
+│   │   │           findMediaFeatureNames.mjs
+│   │   │           findNodeUpToRoot.mjs
+│   │   │           fixEmptyLinesBefore.mjs
+│   │   │           functionArgumentsSearch.mjs
+│   │   │           getAtRuleParams.mjs
+│   │   │           getDeclarationValue.mjs
+│   │   │           getDimension.mjs
+│   │   │           getFileIgnorer.mjs
+│   │   │           getFormatter.mjs
+│   │   │           getFormatterOptionsText.mjs
+│   │   │           getImportantPosition.mjs
+│   │   │           getLexer.mjs
+│   │   │           getModulePath.mjs
+│   │   │           getNextNonSharedLineCommentNode.mjs
+│   │   │           getPreviousNonSharedLineCommentNode.mjs
+│   │   │           getRelativePath.mjs
+│   │   │           getRuleSelector.mjs
+│   │   │           getSchemeFromUrl.mjs
+│   │   │           getSelectorSourceIndex.mjs
+│   │   │           getStrippedSelectorSource.mjs
+│   │   │           getStylelintRule.mjs
+│   │   │           hasANPlusBNotationPseudoClasses.mjs
+│   │   │           hasBlock.mjs
+│   │   │           hasColorFunction.mjs
+│   │   │           hasDimension.mjs
+│   │   │           hasEmptyLine.mjs
+│   │   │           hash.mjs
+│   │   │           hasInterpolation.mjs
+│   │   │           hasLessInterpolation.mjs
+│   │   │           hasNamedColor.mjs
+│   │   │           hasPrefix.mjs
+│   │   │           hasPsvInterpolation.mjs
+│   │   │           hasScssInterpolation.mjs
+│   │   │           hasTplInterpolation.mjs
+│   │   │           hasValidHex.mjs
+│   │   │           isAfterBlock.mjs
+│   │   │           isAfterComment.mjs
+│   │   │           isAfterSingleLineComment.mjs
+│   │   │           isAfterStandardPropertyDeclaration.mjs
+│   │   │           isAutoprefixable.mjs
+│   │   │           isBlocklessAtRuleAfterBlocklessAtRule.mjs
+│   │   │           isBlocklessAtRuleAfterSameNameBlocklessAtRule.mjs
+│   │   │           isContextFunctionalPseudoClass.mjs
+│   │   │           isCounterIncrementCustomIdentValue.mjs
+│   │   │           isCounterResetCustomIdentValue.mjs
+│   │   │           isCustomElement.mjs
+│   │   │           isCustomFunction.mjs
+│   │   │           isCustomMediaQuery.mjs
+│   │   │           isCustomProperty.mjs
+│   │   │           isCustomSelector.mjs
+│   │   │           isDescriptorDeclaration.mjs
+│   │   │           isFirstNested.mjs
+│   │   │           isFirstNodeOfRoot.mjs
+│   │   │           isHexColor.mjs
+│   │   │           isInDocument.mjs
+│   │   │           isKeyframeRule.mjs
+│   │   │           isKeyframeSelector.mjs
+│   │   │           isMathFunction.mjs
+│   │   │           isNonNegativeInteger.mjs
+│   │   │           isNumbery.mjs
+│   │   │           isOnlyWhitespace.mjs
+│   │   │           isPathNotFoundError.mjs
+│   │   │           isScssVariable.mjs
+│   │   │           isSharedLineComment.mjs
+│   │   │           isSingleLineString.mjs
+│   │   │           isStandardSyntaxAtRule.mjs
+│   │   │           isStandardSyntaxColorFunction.mjs
+│   │   │           isStandardSyntaxCombinator.mjs
+│   │   │           isStandardSyntaxComment.mjs
+│   │   │           isStandardSyntaxDeclaration.mjs
+│   │   │           isStandardSyntaxFunction.mjs
+│   │   │           isStandardSyntaxHexColor.mjs
+│   │   │           isStandardSyntaxKeyframesName.mjs
+│   │   │           isStandardSyntaxProperty.mjs
+│   │   │           isStandardSyntaxRule.mjs
+│   │   │           isStandardSyntaxSelector.mjs
+│   │   │           isStandardSyntaxTypeSelector.mjs
+│   │   │           isStandardSyntaxUrl.mjs
+│   │   │           isStandardSyntaxValue.mjs
+│   │   │           isUnicodeRangeDescriptor.mjs
+│   │   │           isUnicodeSupported.mjs
+│   │   │           isUrlFunction.mjs
+│   │   │           isValidFontSize.mjs
+│   │   │           isValidHex.mjs
+│   │   │           isValidIdentifier.mjs
+│   │   │           isVarFunction.mjs
+│   │   │           isVariable.mjs
+│   │   │           isWhitespace.mjs
+│   │   │           matchesStringOrRegExp.mjs
+│   │   │           mergeSyntaxDefinitions.mjs
+│   │   │           narrowFixRange.mjs
+│   │   │           nodeContextLookup.mjs
+│   │   │           nodeFieldIndices.mjs
+│   │   │           normalizeFilePath.mjs
+│   │   │           normalizeFixMode.mjs
+│   │   │           normalizeSelector.mjs
+│   │   │           optionsMatches.mjs
+│   │   │           parseCustomMediaQuery.mjs
+│   │   │           parseMediaQuery.mjs
+│   │   │           parseSelector.mjs
+│   │   │           pathExists.mjs
+│   │   │           pluralize.mjs
+│   │   │           putIfAbsent.mjs
+│   │   │           rangesOverlap.mjs
+│   │   │           rawNodeString.mjs
+│   │   │           regexes.mjs
+│   │   │           removeEmptyLinesBefore.mjs
+│   │   │           report.mjs
+│   │   │           reportCommentProblem.mjs
+│   │   │           resolveFilePath.mjs
+│   │   │           resolveNestedSelectorsForRule.mjs
+│   │   │           resolveOptionValue.mjs
+│   │   │           resolveSilent.mjs
+│   │   │           ruleMessages.mjs
+│   │   │           setAtRuleParams.mjs
+│   │   │           setDeclarationValue.mjs
+│   │   │           suppressionsService.mjs
+│   │   │           toPath.mjs
+│   │   │           typeGuards.mjs
+│   │   │           uniteSets.mjs
+│   │   │           validateObjectWithArrayProps.mjs
+│   │   │           validateObjectWithProps.mjs
+│   │   │           validateOptions.mjs
+│   │   │           validateTypes.mjs
+│   │   │           vendor.mjs
+│   │   │
+│   │   └───types
+│   │       └───stylelint
+│   │               index.d.ts
+│   │
+│   ├───stylelint-config-recommended
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───stylelint-config-standard
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───supports-color
+│   │       browser.d.ts
+│   │       browser.js
+│   │       index.d.ts
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───supports-hyperlinks
+│   │       browser.js
+│   │       index.d.ts
+│   │       index.js
+│   │       license
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───svg-tags
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   └───lib
+│   │           index.js
+│   │           svg-tags.json
+│   │
+│   ├───table
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │
+│   │   ├───dist
+│   │   │   └───src
+│   │   │       │   alignSpanningCell.d.ts
+│   │   │       │   alignSpanningCell.js
+│   │   │       │   alignSpanningCell.js.map
+│   │   │       │   alignString.d.ts
+│   │   │       │   alignString.js
+│   │   │       │   alignString.js.map
+│   │   │       │   alignTableData.d.ts
+│   │   │       │   alignTableData.js
+│   │   │       │   alignTableData.js.map
+│   │   │       │   calculateCellHeight.d.ts
+│   │   │       │   calculateCellHeight.js
+│   │   │       │   calculateCellHeight.js.map
+│   │   │       │   calculateMaximumColumnWidths.d.ts
+│   │   │       │   calculateMaximumColumnWidths.js
+│   │   │       │   calculateMaximumColumnWidths.js.map
+│   │   │       │   calculateOutputColumnWidths.d.ts
+│   │   │       │   calculateOutputColumnWidths.js
+│   │   │       │   calculateOutputColumnWidths.js.map
+│   │   │       │   calculateRowHeights.d.ts
+│   │   │       │   calculateRowHeights.js
+│   │   │       │   calculateRowHeights.js.map
+│   │   │       │   calculateSpanningCellWidth.d.ts
+│   │   │       │   calculateSpanningCellWidth.js
+│   │   │       │   calculateSpanningCellWidth.js.map
+│   │   │       │   createStream.d.ts
+│   │   │       │   createStream.js
+│   │   │       │   createStream.js.map
+│   │   │       │   drawBorder.d.ts
+│   │   │       │   drawBorder.js
+│   │   │       │   drawBorder.js.map
+│   │   │       │   drawContent.d.ts
+│   │   │       │   drawContent.js
+│   │   │       │   drawContent.js.map
+│   │   │       │   drawRow.d.ts
+│   │   │       │   drawRow.js
+│   │   │       │   drawRow.js.map
+│   │   │       │   drawTable.d.ts
+│   │   │       │   drawTable.js
+│   │   │       │   drawTable.js.map
+│   │   │       │   getBorderCharacters.d.ts
+│   │   │       │   getBorderCharacters.js
+│   │   │       │   getBorderCharacters.js.map
+│   │   │       │   index.d.ts
+│   │   │       │   index.js
+│   │   │       │   index.js.map
+│   │   │       │   injectHeaderConfig.d.ts
+│   │   │       │   injectHeaderConfig.js
+│   │   │       │   injectHeaderConfig.js.map
+│   │   │       │   makeRangeConfig.d.ts
+│   │   │       │   makeRangeConfig.js
+│   │   │       │   makeRangeConfig.js.map
+│   │   │       │   makeStreamConfig.d.ts
+│   │   │       │   makeStreamConfig.js
+│   │   │       │   makeStreamConfig.js.map
+│   │   │       │   makeTableConfig.d.ts
+│   │   │       │   makeTableConfig.js
+│   │   │       │   makeTableConfig.js.map
+│   │   │       │   mapDataUsingRowHeights.d.ts
+│   │   │       │   mapDataUsingRowHeights.js
+│   │   │       │   mapDataUsingRowHeights.js.map
+│   │   │       │   padTableData.d.ts
+│   │   │       │   padTableData.js
+│   │   │       │   padTableData.js.map
+│   │   │       │   spanningCellManager.d.ts
+│   │   │       │   spanningCellManager.js
+│   │   │       │   spanningCellManager.js.map
+│   │   │       │   stringifyTableData.d.ts
+│   │   │       │   stringifyTableData.js
+│   │   │       │   stringifyTableData.js.map
+│   │   │       │   table.d.ts
+│   │   │       │   table.js
+│   │   │       │   table.js.map
+│   │   │       │   truncateTableData.d.ts
+│   │   │       │   truncateTableData.js
+│   │   │       │   truncateTableData.js.map
+│   │   │       │   utils.d.ts
+│   │   │       │   utils.js
+│   │   │       │   utils.js.map
+│   │   │       │   validateConfig.d.ts
+│   │   │       │   validateConfig.js
+│   │   │       │   validateConfig.js.map
+│   │   │       │   validateSpanningCellConfig.d.ts
+│   │   │       │   validateSpanningCellConfig.js
+│   │   │       │   validateSpanningCellConfig.js.map
+│   │   │       │   validateTableData.d.ts
+│   │   │       │   validateTableData.js
+│   │   │       │   validateTableData.js.map
+│   │   │       │   wrapCell.d.ts
+│   │   │       │   wrapCell.js
+│   │   │       │   wrapCell.js.map
+│   │   │       │   wrapString.d.ts
+│   │   │       │   wrapString.js
+│   │   │       │   wrapString.js.map
+│   │   │       │   wrapWord.d.ts
+│   │   │       │   wrapWord.js
+│   │   │       │   wrapWord.js.map
+│   │   │       │
+│   │   │       ├───generated
+│   │   │       │       validators.d.ts
+│   │   │       │       validators.js
+│   │   │       │       validators.js.map
+│   │   │       │
+│   │   │       ├───schemas
+│   │   │       │       config.json
+│   │   │       │       shared.json
+│   │   │       │       streamConfig.json
+│   │   │       │
+│   │   │       └───types
+│   │   │               api.d.ts
+│   │   │               api.js
+│   │   │               api.js.map
+│   │   │               internal.d.ts
+│   │   │               internal.js
+│   │   │               internal.js.map
+│   │   │
+│   │   └───node_modules
+│   │       ├───ansi-regex
+│   │       │       index.d.ts
+│   │       │       index.js
+│   │       │       license
+│   │       │       package.json
+│   │       │       readme.md
+│   │       │
+│   │       ├───string-width
+│   │       │       index.d.ts
+│   │       │       index.js
+│   │       │       license
+│   │       │       package.json
+│   │       │       readme.md
+│   │       │
+│   │       └───strip-ansi
+│   │               index.d.ts
+│   │               index.js
+│   │               license
+│   │               package.json
+│   │               readme.md
+│   │
+│   ├───to-regex-range
+│   │       index.js
+│   │       LICENSE
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───unicorn-magic
+│   │       default.d.ts
+│   │       default.js
+│   │       license
+│   │       node.d.ts
+│   │       node.js
+│   │       package.json
+│   │       readme.md
+│   │
+│   ├───util-deprecate
+│   │       browser.js
+│   │       History.md
+│   │       LICENSE
+│   │       node.js
+│   │       package.json
+│   │       README.md
+│   │
+│   ├───which
+│   │   │   CHANGELOG.md
+│   │   │   LICENSE
+│   │   │   package.json
+│   │   │   README.md
+│   │   │   which.js
+│   │   │
+│   │   └───bin
+│   │           which
+│   │
+│   └───write-file-atomic
+│       │   LICENSE.md
+│       │   package.json
+│       │   README.md
+│       │
+│       └───lib
+│               index.js
+│
+├───patterns
+├───styles
+│       global.css
+│       index.css
+│       tokens.css
+│
+├───tokens
+│       tokens.json
+│
+└───tools
+    │   gen-component.mjs
+    │   registry.mjs
+    │   tokens.mjs
+    │
+    └───validate
+            no-hardcode.mjs

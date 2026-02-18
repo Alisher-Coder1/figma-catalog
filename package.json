@@ -1,0 +1,30 @@
+{
+  "name": "figma-catalog-local",
+  "version": "1.0.0",
+  "description": "Local workspace for Figma catalog + exports (HTML/CSS/JS).",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+ 
+  "scripts": {
+    "tokens:build": "node tools/tokens.mjs",
+    "lint:css": "stylelint \"**/*.css\"",
+    "validate:hardcode": "node tools/validate/no-hardcode.mjs",
+    "check": "npm run tokens:build && npm run lint:css && npm run validate:hardcode && node tools/validate/ai-guard.mjs && node tools/validate/smoke.mjs",
+     "build:registry": "node tools/registry.mjs"
+  },
+  
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^17.3.1"
+  },
+  "devDependencies": {
+    "stylelint": "^17.3.0",
+    "stylelint-config-standard": "^40.0.0"
+  }
+
+ }

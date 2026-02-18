@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev Acceleration Platform — Roadmap v5.2</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      background: #0b1220;
+      color: #e0e7ff;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      padding: 20px;
+    }
+    code { color: #a5f3fc; }
+    a { color: #93c5fd; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+    h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+    .subtitle { color: #94a3b8; margin-bottom: 1.25rem; }
+
+    /* Sticky top bar */
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid #334155;
+      border-radius: 1rem;
+      padding: 1rem;
+      backdrop-filter: blur(10px);
+      margin-bottom: 1.25rem;
+    }
+    .topbar-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: center;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      padding: 0.45rem 0.75rem;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: #475569; background: #23324a; }
+    .btn.danger { border-color: #7f1d1d; }
+    .btn.primary { border-color: #2563eb; }
+    .btn.ghost { background: transparent; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 0.35rem 0.6rem;
+      border-radius: 999px;
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .search {
+      flex: 1 1 260px;
+      min-width: 240px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.75rem;
+      outline: none;
+    }
+    .search:focus { border-color: #2563eb; }
+
+    .progress-wrap { margin-top: 0.75rem; }
+    .progress-bar {
+      background:#1e293b;
+      border-radius:999px;
+      height:10px;
+      width:100%;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+    .progress-fill {
+      background:#22c55e;
+      height:10px;
+      width:0%;
+      border-radius:999px;
+    }
+    .progress-meta {
+      display:flex;
+      justify-content:space-between;
+      margin-top:0.5rem;
+      color:#cbd5e1;
+      font-size:0.9rem;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+    }
+    .quick-nav a {
+      text-decoration: none;
+      color: #cbd5e1;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.85rem;
+    }
+    .quick-nav a:hover { border-color: #475569; }
+
+    /* MVP box */
+    .mvp {
+      margin-top: 0.9rem;
+      border: 1px solid #334155;
+      background: rgba(2, 6, 23, 0.55);
+      border-radius: 0.9rem;
+      padding: 0.9rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+    .mvp h3 { font-size: 0.95rem; color: #e2e8f0; }
+    .mvp .muted { color:#94a3b8; font-size: 0.9rem; }
+    .mvp .row { display:flex; flex-wrap:wrap; gap:0.5rem; }
+    .mvp .chip {
+      font-size: 0.8rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+    }
+
+    /* Stages & tasks */
+    .stage {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid #334155;
+      border-radius: 1rem;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    .stage-header {
+      background: #1e293b;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      border-bottom: 1px solid #334155;
+    }
+    .stage-header h2 { font-size: 1.25rem; font-weight: 700; }
+    .stage-meta { color: #94a3b8; font-size: 0.9rem; }
+    .stage-goal { color: #cbd5e1; font-size: 0.95rem; margin-top: 0.25rem; max-width: 900px; }
+    .stage-right { text-align: right; min-width: 190px; }
+    .stage-kpi { color: #cbd5e1; font-size: 0.95rem; }
+    .stage-kpi b { color: #e2e8f0; }
+
+    .tasks { display: flex; flex-direction: column; }
+
+    .task {
+      padding: 1.1rem 1.25rem;
+      border-bottom: 1px solid #334155;
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 1rem;
+    }
+    .task:last-child { border-bottom: none; }
+    .task:hover { background: rgba(255,255,255,0.02); }
+
+    .task-checkbox {
+      width: 24px;
+      height: 24px;
+      accent-color: #22c55e;
+      margin-top: 0.25rem;
+    }
+    .task-content { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .task-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .task-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f1f5f9;
+    }
+    .task.done .task-title {
+      border-color: #14532d;
+      color: #22c55e;
+      background: rgba(34,197,94,0.08);
+    }
+
+    .meta-row {
+      display:flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      color:#94a3b8;
+      font-size:0.85rem;
+    }
+    .meta-row .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color:#cbd5e1; }
+    .meta-row .doneat { color:#86efac; }
+    .meta-row .plan { color:#93c5fd; }
+    .meta-row .blocked { color:#fecaca; }
+
+    .badges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 999px;
+      background: #334155;
+      color: #cbd5e1;
+      border: 1px solid #475569;
+      white-space: nowrap;
+    }
+    .badge.risk { background: #7f1d1d; color: #fecaca; border-color: #b91c1c; }
+    .badge.warn { background: #854d0e; color: #fef9c3; border-color: #a16207; }
+    .badge.ci   { background: #1e3a8a; color: #dbeafe; border-color: #2563eb; }
+    .badge.owner { background: #0b3b2e; color: #bbf7d0; border-color: #14532d; }
+    .badge.blocked { background: #3f1d1d; color: #fecaca; border-color: #ef4444; }
+    .badge.auto { background: #052e16; color: #bbf7d0; border-color: #22c55e; }
+    .badge.human { background: #1e293b; color: #e2e8f0; border-color: #64748b; }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.25rem;
+    }
+    .card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 0.75rem;
+      padding: 0.9rem;
+    }
+    .card h4 {
+      color: #94a3b8;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 0.5rem;
+    }
+    .card p, .card ul { font-size: 0.92rem; color: #e2e8f0; }
+    .card ul { padding-left: 1.2rem; }
+    .muted { color:#94a3b8; }
+    .small { font-size: 0.85rem; }
+
+    .project-structure {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 1rem;
+      padding: 1.25rem;
+      margin-top: 1.75rem;
+    }
+    .project-structure h2 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+    .project-structure pre {
+      background: #1e293b;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      overflow-x: auto;
+      color: #a5f3fc;
+      border: 1px solid #334155;
+    }
+
+    .footer {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #334155;
+      color: #94a3b8;
+      display:flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hide { display:none !important; }
+
+    @media (max-width: 860px) {
+      .topbar-row { grid-template-columns: 1fr; }
+      .controls { justify-content: flex-start; }
+      .stage-header { flex-direction: column; align-items: flex-start; }
+      .stage-right { text-align: left; }
+      .task { grid-template-columns: 34px 1fr; padding: 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🚀 Dev Acceleration Platform — Roadmap v5.2</h1>
+    <div class="subtitle">
+      Практичный роадмап для ускорения разработки: токены → UI каталог → генераторы → CI → пилот → внедрение.
+      Добавлено: <b>MVP path</b>, <b>DependsOn</b>, <b>Blocked</b>, пометки метрик <b>AUTO/HUMAN</b>, версионирование (SemVer),
+      детализация Stage E.
+    </div>
+
+    <div class="topbar" id="top">
+      <div class="topbar-row">
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+          <span class="pill" title="Дата старта проекта">
+            📅 Start:
+            <b id="startText" style="color:#e2e8f0;"></b>
+          </span>
+          <span class="pill" title="Сколько задач выполнено">
+            ✅ Done: <b id="doneText" style="color:#e2e8f0;"></b>
+          </span>
+          <span class="pill" title="Что сейчас в фокусе">
+            🎯 Next: <span id="nextText" style="color:#e2e8f0;"></span>
+          </span>
+          <span class="pill" title="Блокировки по зависимостям">
+            ⛔ Blocked: <b id="blockedText" style="color:#e2e8f0;"></b>
+          </span>
+        </div>
+
+        <div class="controls">
+          <input id="search" class="search" placeholder="Поиск (id, title, value, outcome, owner, tags)..." />
+
+          <button class="btn ghost" data-filter="all" id="fAll">All</button>
+          <button class="btn ghost" data-filter="todo" id="fTodo">Todo</button>
+          <button class="btn ghost" data-filter="done" id="fDone">Done</button>
+          <button class="btn ghost" data-filter="blocked" id="fBlocked">Blocked</button>
+
+          <button class="btn primary" id="exportStatus">Export status</button>
+          <button class="btn" id="exportReport">Export report</button>
+          <button class="btn" id="exportBacklog">Export backlog</button>
+          <button class="btn danger" id="resetAll">Reset</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-meta">
+          <span id="progressLeft">—</span>
+          <span id="progressRight">—</span>
+        </div>
+      </div>
+
+      <div class="quick-nav" id="quickNav"></div>
+
+      <div class="mvp">
+        <h3>🧭 MVP path (для команды 1–2 человека)</h3>
+        <div class="muted">Сфокусируйся на этом, чтобы быстро получить пользу и измерить ускорение:</div>
+        <div class="row">
+          <span class="chip">Stage A: A1–A4</span>
+          <span class="chip">Stage B: B1–B2</span>
+          <span class="chip">Stage D: D1</span>
+          <span class="chip">Опционально позже: B3/B4, Stage C, Stage E</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="roadmap"></div>
+
+    <div class="project-structure">
+      <h2>📁 Структура проекта (актуальная рекомендация)</h2>
+      <pre>project-root/
+├── index.html                 # UI Catalog
+├── roadmap.html               # Roadmap v5.2
+├── styles/
+│   ├── tokens.css             # generated
+│   ├── global.css
+│   ├── index.css
+│   └── components/
+├── tokens/
+│   └── tokens.json
+├── tools/
+│   ├── tokens.mjs
+│   ├── gen-component.mjs
+│   ├── registry.mjs
+│   └── validate/
+├── components/
+│   ├── Button/
+│   ├── Input/
+│   └── Card/
+├── patterns/
+├── ai/
+├── docs/
+│   ├── conventions.md
+│   ├── onboarding.md
+│   ├── VERSIONING.md
+│   └── CHANGELOG.md
+└── .github/workflows/ci.yml</pre>
+      <p class="muted small">
+        Ключ: документация + автоматизация + качество. Это держит платформу устойчивой по мере роста.
+      </p>
+    </div>
+
+    <div class="footer">
+      <div class="small">
+        ✓ отмечает выполнение, фиксируется дата выполнения. Фильтр Blocked показывает задачи, которые нельзя начинать из-за зависимостей.
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <button class="btn" id="openIndex">Open UI Catalog</button>
+        <button class="btn" id="toTop">To top</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  const STORAGE_KEY = "roadmap_v5_2";
+
+  // -------- Helpers --------
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const formatDate = (iso) => {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  };
+
+  // Project start: если не было сохранено — ставим "сегодня 09:00"
+  const defaultStart = new Date();
+  defaultStart.setHours(9,0,0,0);
+
+  // Week N -> плановые даты (по ProjectStart)
+  function planRangeForWeek(projectStartIso, weekNumber) {
+    const start = new Date(projectStartIso);
+    if (Number.isNaN(start.getTime())) return null;
+    const from = new Date(start);
+    from.setDate(from.getDate() + (weekNumber - 1) * 7);
+    const to = new Date(from);
+    to.setDate(to.getDate() + 6);
+    return { from: from.toISOString(), to: to.toISOString() };
+  }
+
+  function parseWeekFromBadges(badges) {
+    const text = (badges || []).join(" ");
+    const m1 = text.match(/Week\s+(\d{1,2})/i);
+    if (m1) return parseInt(m1[1], 10);
+    const m2 = text.match(/\bW(\d{1,2})\b/i);
+    if (m2) return parseInt(m2[1], 10);
+    return null;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+
+  const norm = (s) => String(s || "").toLowerCase();
+
+  // -------- Roadmap data (v5.2) --------
+  // Added: dependsOn[], metricsAuto[], metricsHuman[]
+  const stages = [
+    {
+      id: "stageA",
+      name: "Stage A — Foundation",
+      meta: "Weeks 1–2 · инфраструктура, токены, первый компонент",
+      goal: "Сделать токены реально применимыми в коде и запустить UI Catalog как витрину качества.",
+      tasks: [
+        {
+          id: "A1",
+          title: "Tokens pipeline (Figma → JSON → CSS)",
+          badges: ["Week 1", "Owner: You"],
+          tags: ["tokens"],
+          dependsOn: [],
+          value: "Единый источник правды для цветов/типографики → меньше рассинхрона и ручных правок.",
+          outcome: "styles/tokens.css генерируется из tokens.json одной командой.",
+          dod: [
+            "node tools/tokens.mjs создаёт styles/tokens.css",
+            "index.html подключает styles/tokens.css",
+            "Нет ручных правок в генерируемом файле"
+          ],
+          metricsAuto: [
+            "AUTO: scripts/tokens build завершает без ошибок",
+            "AUTO: tokens.css генерируется (файл существует и не пустой)"
+          ],
+          metricsHuman: [
+            "HUMAN: правка токена → обновление в браузере < 5 минут"
+          ]
+        },
+        {
+          id: "A2",
+          title: "Token hygiene + линтер (W1.5)",
+          badges: ["Week 1.5", "Owner: You", "risk", "ci"],
+          tags: ["tokens", "quality"],
+          dependsOn: ["A1"],
+          value: "Токены удобны в коде, линтер не даёт хардкодить цвета/радиусы.",
+          outcome: "Стабильные имена токенов + автоматическая проверка на хардкод.",
+          dod: [
+            "Нейминг: color.primary, space.2, radius.md → --color-primary и т.д.",
+            "Stylelint/скрипт: запрет хардкода цветов/радиусов",
+            "Pre-commit или CI проверка"
+          ],
+          metricsAuto: [
+            "AUTO: скрипт/линтер находит 0 хардкода (кроме tokens.css)",
+            "AUTO: ≥4 группы токенов присутствуют (color/space/radius/typography)"
+          ],
+          metricsHuman: []
+        },
+        {
+          id: "A3",
+          title: "UI Catalog skeleton (W2a)",
+          badges: ["Week 2", "Owner: You"],
+          tags: ["catalog"],
+          dependsOn: ["A1"],
+          value: "Витрина и тестовый полигон для всех компонентов.",
+          outcome: "Страница каталога с навигацией и каркасами секций.",
+          dod: [
+            "Секции: Button / Input / Card (можно пустые пока)",
+            "Навигация (якоря/меню)",
+            "Подключены tokens.css и global.css"
+          ],
+          metricsAuto: [
+            "AUTO: index.html открывается (smoke: ключевые секции присутствуют)"
+          ],
+          metricsHuman: [
+            "HUMAN: структура расширяется без переписывания"
+          ]
+        },
+        {
+          id: "A4",
+          title: "Button “to ideal” (all states) (W2b)",
+          badges: ["Week 2", "Owner: You", "risk"],
+          tags: ["component", "button"],
+          dependsOn: ["A1", "A2", "A3"],
+          value: "Эталонный компонент задаёт стандарт качества для генератора и AI.",
+          outcome: "Button со всеми состояниями на токенах, отображается в каталоге.",
+          dod: [
+            "Состояния: default/hover/active/focus/disabled/loading",
+            "Все цвета/отступы через var()",
+            "Используется конвенция из docs/conventions.md"
+          ],
+          metricsAuto: [
+            "AUTO: 0 хардкода цветов/радиусов в Button.css",
+            "AUTO: в Button.css используются var(--...)"
+          ],
+          metricsHuman: [
+            "HUMAN: изменение токена меняет кнопку без ручных правок"
+          ]
+        }
+      ]
+    },
+    {
+      id: "stageB",
+      name: "Stage B — Dev Acceleration",
+      meta: "Weeks 3–6 · конвенции, генератор, авторегистрация, паттерны",
+      goal: "Снять рутину: генерация каркасов + авторегистрация + паттерны экранов.",
+      tasks: [
+        {
+          id: "B1",
+          title: "Conventions & Architecture Spec (Week 3.5)",
+          badges: ["Week 3", "Owner: Tech Lead", "risk"],
+          tags: ["docs", "architecture"],
+          dependsOn: ["A4"],
+          value: "Спецификация — страховка от хаоса и база для генераторов.",
+          outcome: "docs/conventions.md фиксирует правила структуры и стиля.",
+          dod: [
+            "Описана структура папок компонентов",
+            "Правила CSS (BEM/CUBE), правила токенов",
+            "Описано, как компонент попадает в каталог"
+          ],
+          metricsAuto: [
+            "AUTO: файл docs/conventions.md существует",
+            "AUTO: шаблон генератора ссылается на conventions"
+          ],
+          metricsHuman: [
+            "HUMAN: новая задача не требует \"додумываний\" структуры"
+          ]
+        },
+        {
+          id: "B2",
+          title: "Component generator v1 (scaffold)",
+          badges: ["Week 4", "Owner: You", "ci"],
+          tags: ["generator", "productivity"],
+          dependsOn: ["B1"],
+          value: "Убираем рутину создания файлов и boilerplate.",
+          outcome: "Генератор создаёт каркас компонента по конвенциям.",
+          dod: [
+            "node tools/gen-component.mjs --name Input",
+            "Создаёт папку и файлы (html/css/js) по шаблону",
+            "Шаблоны соответствуют docs/conventions.md"
+          ],
+          metricsAuto: [
+            "AUTO: генератор создаёт ожидаемые файлы",
+            "AUTO: структура совпадает с conventions"
+          ],
+          metricsHuman: [
+            "HUMAN: создание каркаса < 30 секунд"
+          ]
+        },
+        {
+          id: "B3",
+          title: "Auto-registration in UI Catalog",
+          badges: ["Week 5", "Owner: You", "ci"],
+          tags: ["catalog", "automation"],
+          dependsOn: ["B2"],
+          value: "Новые компоненты появляются в каталоге без ручного подключения.",
+          outcome: "Каталог обновляется на основе components/ или registry.json.",
+          dod: [
+            "tools/registry.mjs обновляет список компонентов/секций",
+            "Pre-commit/CI проверяет регистрацию",
+            "Каталог отображает компоненты из registry.json"
+          ],
+          metricsAuto: [
+            "AUTO: добавление компонента → registry обновляется",
+            "AUTO: CI падает если компонент не зарегистрирован"
+          ],
+          metricsHuman: []
+        },
+        {
+          id: "B4",
+          title: "Page Patterns (Form / Dashboard / List)",
+          badges: ["Week 6", "Owner: You"],
+          tags: ["patterns", "screens"],
+          dependsOn: ["B3"],
+          value: "Ускорение на уровне экранов: готовые шаблоны.",
+          outcome: "3 паттерна, собранных из компонентов, отображаются в каталоге.",
+          dod: [
+            "Каждый паттерн использует токены и компоненты",
+            "Секция \"Page Patterns\" в каталоге",
+            "Паттерны без хардкода цветов/отступов"
+          ],
+          metricsAuto: [
+            "AUTO: smoke: секция Patterns присутствует",
+            "AUTO: проверка хардкода проходит"
+          ],
+          metricsHuman: [
+            "HUMAN: новый экран из паттернов < 1 часа"
+          ]
+        }
+      ]
+    },
+    {
+      id: "stageC",
+      name: "Stage C — AI Integration (pragmatic)",
+      meta: "Weeks 7–8 · few-shot, валидация",
+      goal: "Подключить AI так, чтобы он генерировал в нашем стиле и проходил проверки качества.",
+      tasks: [
+        {
+          id: "C1",
+          title: "Prompt & Example Library (few-shot)",
+          badges: ["Week 7", "Owner: AI Champion", "ci"],
+          tags: ["ai", "prompts"],
+          dependsOn: ["B1", "B2"],
+          value: "AI генерирует в нашем стиле без тяжёлых формальных контрактов.",
+          outcome: "ai/ с промптами и 5–10 эталонными примерами.",
+          dod: [
+            "Примеры компонентов в ai/examples/",
+            "Промпты ссылаются на docs/conventions.md",
+            "Сгенерированный код проходит линтер (см. C2)"
+          ],
+          metricsAuto: [
+            "AUTO: генерация → lint/style checks зелёные (на тестовых примерах)",
+            "AUTO: 0 хардкода в генерациях (проверка скриптом)"
+          ],
+          metricsHuman: [
+            "HUMAN: правки после AI < 15% строк (ориентир)"
+          ]
+        },
+        {
+          id: "C2",
+          title: "Validation (lint + style checks + smoke tests)",
+          badges: ["Week 8", "Owner: You", "ci"],
+          tags: ["quality", "ci"],
+          dependsOn: ["A2", "B3"],
+          value: "Качественный барьер для всего кода: токены, стили, регрессии.",
+          outcome: "CI: ESLint/Stylelint + smoke test каталога + grep-checks.",
+          dod: [
+            "ESLint + Stylelint (с правилами из A2)",
+            "Smoke-тест: открытие каталога (curl/puppeteer/playwright)",
+            "Проверка отсутствия хардкода (grep-скрипт)",
+            "GitHub Actions: PR не мержится при красном CI"
+          ],
+          metricsAuto: [
+            "AUTO: CI зелёный на main",
+            "AUTO: PR блокируется при нарушениях"
+          ],
+          metricsHuman: []
+        }
+      ]
+    },
+    {
+      id: "stageD",
+      name: "Stage D — Pilot / Dogfooding",
+      meta: "Week 9 · проверка на реальной задаче",
+      goal: "Доказать ускорение на реальном экране и зафиксировать метрики.",
+      tasks: [
+        {
+          id: "D1",
+          title: "Pilot project (“eat your own dog food”)",
+          badges: ["Week 9", "Owner: Team", "warn"],
+          tags: ["pilot", "metrics"],
+          dependsOn: ["A4", "B2"],
+          value: "Единственный честный тест: платформа должна ускорять реальную работу.",
+          outcome: "Реальный экран (например, форма регистрации) сделан через компоненты/паттерны.",
+          dod: [
+            "Экран собран без копипаста CSS",
+            "Все цвета/отступы через токены",
+            "Замерено время до и после (baseline)"
+          ],
+          metricsAuto: [
+            "AUTO: проверка хардкода проходит на пилотном экране"
+          ],
+          metricsHuman: [
+            "HUMAN: ускорение ≥ 1.5x (цель) или качественная оценка",
+            "HUMAN: ретро-заметки: что мешало/что ускоряло"
+          ]
+        }
+      ]
+    },
+    {
+      id: "stageE",
+      name: "Stage E — Adoption & Scaling",
+      meta: "Weeks 10–12 + ongoing · внедрение, миграция, версии",
+      goal: "Встроить платформу в ежедневную разработку, начать миграцию легаси и управлять изменениями через версии.",
+      tasks: [
+        {
+          id: "E1.1",
+          title: "Onboarding draft (docs/onboarding.md)",
+          badges: ["Week 10", "Owner: Tech Lead"],
+          tags: ["docs", "adoption"],
+          dependsOn: ["B1"],
+          value: "Новые участники быстро стартуют без постоянных подсказок.",
+          outcome: "Черновик онбординга: запуск, токены, компоненты, каталог, генератор.",
+          dod: [
+            "Как запустить проект локально",
+            "Как обновить токены",
+            "Как добавить компонент (ручной путь + генератор)",
+            "Как проверить себя (lint/smoke)"
+          ],
+          metricsAuto: [
+            "AUTO: файл docs/onboarding.md существует"
+          ],
+          metricsHuman: [
+            "HUMAN: новичок проходит чеклист без помощи"
+          ]
+        },
+        {
+          id: "E1.2",
+          title: "Workshop / walkthrough (1 session)",
+          badges: ["Week 10", "Owner: Tech Lead", "human"],
+          tags: ["adoption"],
+          dependsOn: ["E1.1"],
+          value: "Перенос знания в команду — ускоряет внедрение и снижает сопротивление.",
+          outcome: "Один созвон/встреча: показ токенов, каталога, генератора, правил.",
+          dod: [
+            "Повестка + запись/конспект",
+            "Ответы на вопросы",
+            "Сбор фидбека"
+          ],
+          metricsAuto: [],
+          metricsHuman: [
+            "HUMAN: опрос после воркшопа (шаблон) > 4/5"
+          ]
+        },
+        {
+          id: "E2.1",
+          title: "Legacy inventory (список компонентов/экранов)",
+          badges: ["Week 11", "Owner: Team"],
+          tags: ["migration"],
+          dependsOn: ["B1"],
+          value: "Без инвентаризации миграция превращается в хаос.",
+          outcome: "Список легаси-компонентов и приоритетная очередь миграции.",
+          dod: [
+            "Список (таблица/markdown) с приоритетом и сложностью",
+            "Выбраны первые 5 для миграции"
+          ],
+          metricsAuto: [],
+          metricsHuman: [
+            "HUMAN: команда согласовала приоритеты"
+          ]
+        },
+        {
+          id: "E2.2",
+          title: "Migrate 1st legacy component (repeat x5)",
+          badges: ["Week 11-12", "Owner: Team", "risk"],
+          tags: ["migration"],
+          dependsOn: ["E2.1", "A2", "A3"],
+          value: "Постепенно переводим старый код на токены и каталог.",
+          outcome: "Один легаси-компонент переведён на токены и появляется в каталоге.",
+          dod: [
+            "Компонент использует tokens var()",
+            "Проходит проверки (lint/smoke)",
+            "Добавлен в каталог"
+          ],
+          metricsAuto: [
+            "AUTO: проверка хардкода проходит",
+            "AUTO: компонент зарегистрирован"
+          ],
+          metricsHuman: [
+            "HUMAN: уменьшилось число уникальных стилей/хаков"
+          ]
+        },
+        {
+          id: "E3.1",
+          title: "Monthly retro template + first retro",
+          badges: ["Week 12", "Owner: PM/Lead", "human"],
+          tags: ["process"],
+          dependsOn: ["D1"],
+          value: "Платформа развивается исходя из реальных потребностей.",
+          outcome: "Шаблон ретро + первое ретро с выводами и бэклогом улучшений.",
+          dod: [
+            "Шаблон вопросов (что ускоряет/что тормозит/что сломалось)",
+            "Список улучшений",
+            "План следующего месяца"
+          ],
+          metricsAuto: [],
+          metricsHuman: [
+            "HUMAN: удовлетворённость команды > 4",
+            "HUMAN: ≥3 улучшения в бэклог"
+          ]
+        },
+        {
+          id: "E4",
+          title: "Versioning (SemVer) for tokens & components",
+          badges: ["Week 12", "Owner: Tech Lead", "warn", "ci"],
+          tags: ["versioning", "release"],
+          dependsOn: ["B1", "C2"],
+          value: "Как только платформой пользуются >1 человек — версии становятся обязательными.",
+          outcome: "VERSIONING.md + CHANGELOG.md + базовое правило релизов.",
+          dod: [
+            "docs/VERSIONING.md: правила SemVer для tokens и components",
+            "docs/CHANGELOG.md: формат записей",
+            "CI: проверка, что при изменениях есть запись в changelog (упрощённо)"
+          ],
+          metricsAuto: [
+            "AUTO: CI проверяет наличие записи в CHANGELOG при изменениях (простая проверка)",
+            "AUTO: релизный тег создаётся по версии (если захотим)"
+          ],
+          metricsHuman: [
+            "HUMAN: изменения становятся предсказуемыми для команды"
+          ]
+        }
+      ]
+    }
+  ];
+
+  // -------- State --------
+  const emptyState = () => ({
+    version: "5.2",
+    projectStart: defaultStart.toISOString(),
+    filter: "all", // all | todo | done | blocked
+    search: "",
+    status: {},   // {A1:true, ...}
+    doneAt: {}    // {A1:"iso", ...}
+  });
+
+  let state = emptyState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return;
+      state = { ...emptyState(), ...parsed };
+      if (!state.status) state.status = {};
+      if (!state.doneAt) state.doneAt = {};
+      if (!state.projectStart) state.projectStart = defaultStart.toISOString();
+    } catch {
+      state = emptyState();
+    }
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  loadState();
+
+  // -------- Derived helpers --------
+  const flatTasks = () => stages.flatMap(s => s.tasks.map(t => ({ stageId: s.id, stageName: s.name, ...t })));
+
+  function isDone(id) { return state.status[id] === true; }
+
+  function isBlocked(task) {
+    const deps = task.dependsOn || [];
+    if (!deps.length) return false;
+    return deps.some(d => !isDone(d));
+  }
+
+  function blockedBy(task) {
+    const deps = task.dependsOn || [];
+    return deps.filter(d => !isDone(d));
+  }
+
+  function matchesFilter(task, filter) {
+    if (filter === "done") return isDone(task.id);
+    if (filter === "todo") return !isDone(task.id);
+    if (filter === "blocked") return !isDone(task.id) && isBlocked(task);
+    return true;
+  }
+
+  function matchesSearch(task, q) {
+    if (!q) return true;
+    const hay = [
+      task.id,
+      task.title,
+      task.value,
+      task.outcome,
+      ...(task.badges || []),
+      ...(task.tags || []),
+      ...(task.dependsOn || [])
+    ].join(" ");
+    return norm(hay).includes(q);
+  }
+
+  function badgeToHtml(b) {
+    const lower = String(b).toLowerCase();
+    if (lower === "risk") return `<span class="badge risk">⚠️ риск</span>`;
+    if (lower === "warn") return `<span class="badge warn">⚡ важно</span>`;
+    if (lower === "ci") return `<span class="badge ci">🤖 CI</span>`;
+    if (lower === "human") return `<span class="badge human">🧠 HUMAN</span>`;
+    if (lower.startsWith("owner:")) return `<span class="badge owner">${escapeHtml(b)}</span>`;
+    return `<span class="badge">${escapeHtml(b)}</span>`;
+  }
+
+  function plannedDatesForTask(task) {
+    const wk = parseWeekFromBadges(task.badges);
+    if (!wk) return null;
+    return planRangeForWeek(state.projectStart, wk);
+  }
+
+  function stageProgress(stage) {
+    const total = stage.tasks.length;
+    const done = stage.tasks.filter(t => isDone(t.id)).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    return { total, done, pct };
+  }
+
+  // -------- DOM refs --------
+  const roadmapEl = document.getElementById("roadmap");
+  const quickNavEl = document.getElementById("quickNav");
+  const progressFillEl = document.getElementById("progressFill");
+  const progressLeftEl = document.getElementById("progressLeft");
+  const progressRightEl = document.getElementById("progressRight");
+  const startTextEl = document.getElementById("startText");
+  const doneTextEl = document.getElementById("doneText");
+  const nextTextEl = document.getElementById("nextText");
+  const blockedTextEl = document.getElementById("blockedText");
+
+  const searchEl = document.getElementById("search");
+  const fAllEl = document.getElementById("fAll");
+  const fTodoEl = document.getElementById("fTodo");
+  const fDoneEl = document.getElementById("fDone");
+  const fBlockedEl = document.getElementById("fBlocked");
+
+  function renderQuickNav() {
+    quickNavEl.innerHTML = stages.map(s => `<a href="#${escapeHtml(s.id)}">${escapeHtml(s.name.split("—")[0].trim())}</a>`).join("");
+  }
+
+  function computeGlobalStats() {
+    const all = flatTasks();
+    const total = all.length;
+    const done = all.filter(t => isDone(t.id)).length;
+    const blocked = all.filter(t => !isDone(t.id) && isBlocked(t)).length;
+    const next = all.find(t => !isDone(t.id) && !isBlocked(t)) || all.find(t => !isDone(t.id)) || null;
+    return { all, total, done, blocked, next };
+  }
+
+  function setFilterButtonBorders(filter) {
+    [fAllEl, fTodoEl, fDoneEl, fBlockedEl].forEach(btn => btn.style.borderColor = "#334155");
+    if (filter === "all") fAllEl.style.borderColor = "#2563eb";
+    if (filter === "todo") fTodoEl.style.borderColor = "#2563eb";
+    if (filter === "done") fDoneEl.style.borderColor = "#2563eb";
+    if (filter === "blocked") fBlockedEl.style.borderColor = "#2563eb";
+  }
+
+  function render() {
+    // sync controls
+    searchEl.value = state.search || "";
+    setFilterButtonBorders(state.filter || "all");
+
+    // header pills
+    startTextEl.textContent = formatDate(state.projectStart);
+
+    const { total, done, blocked, next } = computeGlobalStats();
+    doneTextEl.textContent = `${done}/${total}`;
+    blockedTextEl.textContent = `${blocked}`;
+
+    nextTextEl.textContent = next ? `${next.id} · ${next.title}` : "Все задачи выполнены ✅";
+
+    // progress
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    progressFillEl.style.width = pct + "%";
+    progressLeftEl.textContent = `Выполнено: ${done}/${total}`;
+    progressRightEl.textContent = `${pct}%`;
+
+    const q = norm(state.search || "");
+    const filter = state.filter || "all";
+
+    roadmapEl.innerHTML = stages.map(stage => {
+      const sp = stageProgress(stage);
+
+      const tasksHtml = stage.tasks.map(task => {
+        const done = isDone(task.id);
+        const blocked = !done && isBlocked(task);
+
+        if (!matchesFilter(task, filter)) return "";
+        if (!matchesSearch(task, q)) return "";
+
+        const badges = (task.badges || []).map(badgeToHtml).join("");
+        const deps = task.dependsOn || [];
+        const blockedList = blocked ? blockedBy(task) : [];
+        const plan = plannedDatesForTask(task);
+        const planText = plan ? `${formatDate(plan.from)} → ${formatDate(plan.to)}` : null;
+        const doneAtText = state.doneAt?.[task.id] ? formatDate(state.doneAt[task.id]) : null;
+
+        const auto = (task.metricsAuto || []).map(m => `<li><span class="badge auto">AUTO</span> ${escapeHtml(m.replace(/^AUTO:\s*/i, ""))}</li>`).join("");
+        const human = (task.metricsHuman || []).map(m => `<li><span class="badge human">HUMAN</span> ${escapeHtml(m.replace(/^HUMAN:\s*/i, ""))}</li>`).join("");
+
+        const dependsHtml = deps.length
+          ? `<div class="card">
+              <h4>Depends on</h4>
+              <p class="muted small">${deps.map(d => isDone(d)
+                ? `<span class="badge auto">${escapeHtml(d)} ✓</span>`
+                : `<span class="badge blocked">${escapeHtml(d)} ✗</span>`
+              ).join(" ")}</p>
+            </div>`
+          : `<div class="card"><h4>Depends on</h4><p class="muted small">—</p></div>`;
+
+        const blockedBadge = blocked ? `<span class="badge blocked">⛔ Blocked</span>` : "";
+
+        return `
+          <div class="task ${done ? "done" : ""}" data-id="${escapeHtml(task.id)}">
+            <input type="checkbox" class="task-checkbox" ${done ? "checked" : ""} aria-label="Mark task done">
+            <div class="task-content">
+              <div class="task-header">
+                <span class="task-title">${escapeHtml(task.id)} · ${escapeHtml(task.title)}</span>
+                <div class="badges">${blockedBadge}${badges}</div>
+              </div>
+
+              <div class="meta-row">
+                ${planText ? `<span class="plan">📆 Planned: <span class="mono">${escapeHtml(planText)}</span></span>` : `<span class="muted">📆 Planned: <span class="mono">—</span></span>`}
+                ${doneAtText ? `<span class="doneat">✅ Done: <span class="mono">${escapeHtml(doneAtText)}</span></span>` : `<span class="muted">✅ Done: <span class="mono">—</span></span>`}
+                ${deps.length ? `<span class="${blocked ? "blocked" : "muted"}">🔗 Deps: <span class="mono">${escapeHtml(deps.join(", "))}</span></span>` : ""}
+                ${blockedList.length ? `<span class="blocked">⛔ Missing: <span class="mono">${escapeHtml(blockedList.join(", "))}</span></span>` : ""}
+              </div>
+
+              <div class="details-grid">
+                <div class="card"><h4>Value</h4><p>${escapeHtml(task.value)}</p></div>
+                <div class="card"><h4>Outcome</h4><p>${escapeHtml(task.outcome)}</p></div>
+                <div class="card"><h4>DoD</h4><ul>${(task.dod || []).map(d => `<li>${escapeHtml(d)}</li>`).join("")}</ul></div>
+
+                <div class="card">
+                  <h4>Metrics</h4>
+                  <ul>${auto}${human || ""}</ul>
+                </div>
+
+                ${dependsHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const hasVisible = tasksHtml.trim().length > 0;
+
+      return `
+        <div class="stage" id="${escapeHtml(stage.id)}">
+          <div class="stage-header">
+            <div>
+              <h2>${escapeHtml(stage.name)}</h2>
+              <div class="stage-meta">${escapeHtml(stage.meta)}</div>
+              <div class="stage-goal">${escapeHtml(stage.goal || "")}</div>
+            </div>
+            <div class="stage-right">
+              <div class="stage-kpi"><b>${sp.done}</b> / ${sp.total} · ${sp.pct}%</div>
+              <div class="stage-meta">Stage progress</div>
+            </div>
+          </div>
+          <div class="tasks ${hasVisible ? "" : "hide"}">${tasksHtml}</div>
+          ${hasVisible ? "" : `<div style="padding:1rem 1.25rem; color:#94a3b8;">Нет задач по текущему фильтру/поиску.</div>`}
+        </div>
+      `;
+    }).join("");
+  }
+
+  // -------- Event delegation (single handler) --------
+  roadmapEl.addEventListener("change", (e) => {
+    const target = e.target;
+    if (!target || !target.classList.contains("task-checkbox")) return;
+
+    const taskDiv = target.closest(".task");
+    const id = taskDiv?.dataset?.id;
+    if (!id) return;
+
+    const checked = target.checked === true;
+    state.status[id] = checked;
+
+    if (checked) state.doneAt[id] = new Date().toISOString();
+    else state.doneAt[id] = null;
+
+    saveState();
+    render();
+  });
+
+  // -------- Filters & search --------
+  document.querySelectorAll("[data-filter]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.filter = btn.dataset.filter;
+      saveState();
+      render();
+    });
+  });
+
+  searchEl.addEventListener("input", () => {
+    state.search = searchEl.value || "";
+    saveState();
+    render();
+  });
+
+  // -------- Exports --------
+  function downloadJson(filename, payload) {
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  document.getElementById("exportStatus").addEventListener("click", () => {
+    downloadJson("roadmap-status-v5.2.json", {
+      version: state.version,
+      exportedAt: new Date().toISOString(),
+      projectStart: state.projectStart,
+      status: state.status,
+      doneAt: state.doneAt
+    });
+  });
+
+  document.getElementById("exportReport").addEventListener("click", () => {
+    const all = flatTasks();
+    const total = all.length;
+    const done = all.filter(t => isDone(t.id)).length;
+
+    const stageBreakdown = stages.map(stage => {
+      const sp = stageProgress(stage);
+      return { stage: stage.name, done: sp.done, total: sp.total, pct: sp.pct };
+    });
+
+    const blocked = all.filter(t => !isDone(t.id) && isBlocked(t));
+    const next3 = all.filter(t => !isDone(t.id) && !isBlocked(t)).slice(0, 3).map(t => ({
+      id: t.id, title: t.title, stage: t.stageName || ""
+    }));
+
+    downloadJson("roadmap-report-v5.2.json", {
+      version: state.version,
+      exportedAt: new Date().toISOString(),
+      projectStart: state.projectStart,
+      summary: { done, total, pct: total ? Math.round((done / total) * 100) : 0, blocked: blocked.length },
+      stageBreakdown,
+      next3,
+      blocked: blocked.map(t => ({ id: t.id, title: t.title, missing: blockedBy(t) })),
+      completed: all
+        .filter(t => isDone(t.id))
+        .map(t => ({ id: t.id, title: t.title, doneAt: state.doneAt?.[t.id] || null })),
+      raw: { status: state.status, doneAt: state.doneAt }
+    });
+  });
+
+  document.getElementById("exportBacklog").addEventListener("click", () => {
+    // Simple backlog format: epics(stages) -> stories(tasks)
+    const backlog = stages.map(stage => ({
+      epic: stage.name,
+      meta: stage.meta,
+      goal: stage.goal,
+      stories: stage.tasks.map(t => ({
+        id: t.id,
+        title: t.title,
+        tags: t.tags || [],
+        owner: (t.badges || []).find(b => String(b).toLowerCase().startsWith("owner:")) || null,
+        dependsOn: t.dependsOn || [],
+        value: t.value,
+        outcome: t.outcome,
+        dod: t.dod || [],
+        metrics: {
+          auto: t.metricsAuto || [],
+          human: t.metricsHuman || []
+        }
+      }))
+    }));
+
+    downloadJson("roadmap-backlog-v5.2.json", {
+      version: state.version,
+      exportedAt: new Date().toISOString(),
+      backlog
+    });
+  });
+
+  // -------- Reset --------
+  document.getElementById("resetAll").addEventListener("click", () => {
+    if (confirm("Сбросить все отметки и даты выполнения?")) {
+      const keepStart = state.projectStart;
+      state = emptyState();
+      state.projectStart = keepStart || defaultStart.toISOString();
+      saveState();
+      render();
+    }
+  });
+
+  // -------- Navigation buttons --------
+  document.getElementById("openIndex").addEventListener("click", () => {
+    window.location.href = "./index.html";
+  });
+  document.getElementById("toTop").addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // -------- Init --------
+  renderQuickNav();
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UI Catalog</title>
+
+    <!-- base -->
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/tokens.css" />
+
+    <!-- page -->
+    <link rel="stylesheet" href="styles/index.css" />
+  </head>
+
+  <body>
+    <header class="ui-header">
+      <div class="ui-header__inner">
+        <div class="ui-brand">
+          <strong class="ui-brand__title">UI Catalog</strong>
+          <span class="ui-badge">Tokens ON</span>
+        </div>
+
+        <nav class="ui-nav" aria-label="Catalog navigation">
+          <a class="ui-nav__link" href="#button">Button</a>
+          <a class="ui-nav__link" href="#input">Input</a>
+          <a class="ui-nav__link" href="#card">Card</a>
+          <a class="ui-nav__link" href="#patterns">Patterns</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="ui-main">
+      <section class="ui-section" id="patterns">
+        <header class="ui-section__head">
+          <h2 class="ui-section__title">Page Patterns</h2>
+          <p class="ui-section__desc">
+            Screens assembled from components + tokens (no hardcode).
+          </p>
+        </header>
+
+        <div class="ui-section__content">
+          <a class="button" href="patterns/Form/Form.html">Open Form</a>
+          <a class="button" href="patterns/List/List.html">Open List</a>
+          <a class="button" href="patterns/Dashboard/Dashboard.html"
+            >Open Dashboard</a
+          >
+        </div>
+      </section>
+
+      <section class="ui-section" id="input">
+        <header class="ui-section__head">
+          <h2 class="ui-section__title">Input</h2>
+          <p class="ui-section__desc">Скелет секции (можно расширять позже).</p>
+        </header>
+
+        <div class="ui-section__content">
+          <label class="ui-field">
+            <span class="ui-field__label">Label</span>
+            <input class="ui-input" type="text" placeholder="Type here..." />
+          </label>
+        </div>
+      </section>
+
+      <section class="ui-section" id="card">
+        <header class="ui-section__head">
+          <h2 class="ui-section__title">Card</h2>
+          <p class="ui-section__desc">
+            Карточка на токенах (bg/border/radius/space).
+          </p>
+        </header>
+
+        <div class="ui-section__content">
+          <article class="ui-card">
+            <h3 class="ui-card__title">Card title</h3>
+            <p class="ui-card__text">Card content — минимум для smoke.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "ignoreFiles": ["styles/tokens.css"],
+  "rules": {
+    "no-empty-source": true,
+    "color-no-hex": true
+  }
+}

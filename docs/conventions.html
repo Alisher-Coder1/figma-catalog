@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UI Platform — Conventions & Architecture Spec v1.5</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:rgba(15,23,42,.88);
+      --panel2:#0f172a;
+      --border:#334155;
+      --text:#e0e7ff;
+      --muted:#94a3b8;
+      --accent:#22c55e;
+      --link:#93c5fd;
+      --code:#a5f3fc;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:var(--link);text-decoration:none}
+    a:hover{text-decoration:underline}
+    code{
+      color:var(--code);
+      font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+      font-size:.95em;
+    }
+    pre{
+      margin:10px 0;
+      background:#1e293b;
+      border:1px solid var(--border);
+      padding:12px;
+      border-radius:12px;
+      overflow:auto;
+      color:var(--code);
+    }
+
+    .layout{
+      max-width:1200px;
+      margin:0 auto;
+      padding:18px;
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:16px;
+    }
+    @media (max-width: 980px){ .layout{grid-template-columns:1fr} }
+
+    .sidebar{
+      position:sticky;
+      top:12px;
+      align-self:start;
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:14px;
+      backdrop-filter: blur(10px);
+      max-height:calc(100vh - 24px);
+      overflow:auto;
+    }
+    @media (max-width: 980px){ .sidebar{position:relative;top:auto;max-height:none} }
+
+    .brand{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:10px 10px 12px;
+      border-radius:12px;
+      background:rgba(2,6,23,.45);
+      border:1px solid var(--border);
+      margin-bottom:12px;
+    }
+    .brand h1{font-size:1.05rem;margin:0;line-height:1.25}
+    .brand .sub{font-size:.9rem;color:var(--muted);margin-top:4px}
+
+    .pillrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 10px;border-radius:999px;
+      background:var(--panel2);border:1px solid var(--border);
+      color:#cbd5e1;font-size:.88rem;white-space:nowrap;
+    }
+    .pill b{color:var(--text)}
+    .pill.ok{border-color:#14532d;background:rgba(34,197,94,.1)}
+    .pill.warn{border-color:#a16207;background:rgba(245,158,11,.1)}
+    .pill.danger{border-color:#7f1d1d;background:rgba(239,68,68,.08)}
+
+    .search{
+      width:100%;
+      background:var(--panel2);
+      border:1px solid var(--border);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      outline:none;
+      margin:10px 0;
+    }
+    .search:focus{border-color:#2563eb}
+
+    .toc{display:grid;gap:4px}
+    .toc a{
+      display:block;padding:8px 10px;border-radius:10px;border:1px solid transparent;
+      color:#cbd5e1;font-size:.92rem;transition:.1s;
+    }
+    .toc a:hover{background:rgba(255,255,255,.03);border-color:var(--border);text-decoration:none}
+    .toc a.active{background:rgba(34,197,94,.08);border-color:#14532d;color:var(--accent)}
+
+    .content{
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .header{
+      padding:14px;
+      background:rgba(2,6,23,.45);
+      border:1px solid var(--border);
+      border-radius:14px;
+      margin-bottom:16px;
+    }
+    .header h2{margin:0;font-size:1.6rem;line-height:1.25}
+    .header p{margin:8px 0 0;color:var(--muted);font-size:1rem}
+
+    .section{
+      scroll-margin-top:14px;
+      padding:14px;
+      border:1px solid var(--border);
+      border-radius:14px;
+      background:rgba(15,23,42,.55);
+      margin-bottom:12px;
+    }
+    .section h3{margin:0 0 8px;font-size:1.2rem}
+    .section h4{margin:14px 0 6px;font-size:1rem;color:#cbd5e1}
+    ul{margin:8px 0 8px 18px}
+    li{margin:6px 0}
+    .muted{color:var(--muted)}
+    .note{
+      border-left:4px solid var(--warn);
+      background:rgba(245,158,11,.08);
+      padding:10px 12px;
+      border-radius:12px;
+      margin:10px 0;
+    }
+    .ok{
+      border-left:4px solid var(--accent);
+      background:rgba(34,197,94,.08);
+      padding:10px 12px;
+      border-radius:12px;
+      margin:10px 0;
+    }
+    .danger{
+      border-left:4px solid var(--danger);
+      background:rgba(239,68,68,.07);
+      padding:10px 12px;
+      border-radius:12px;
+      margin:10px 0;
+    }
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width: 980px){ .grid2{grid-template-columns:1fr} }
+    .card{
+      background:var(--panel2);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+    }
+    .card h5{
+      margin:0 0 6px;
+      font-size:.85rem;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:.5px;
+    }
+    mark{
+      background:rgba(147,197,253,.4);
+      color:var(--text);
+      padding:0 2px;border-radius:4px;
+    }
+    .footer{
+      margin-top:16px;
+      padding-top:14px;
+      border-top:1px solid var(--border);
+      color:var(--muted);
+      font-size:.92rem;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      gap:10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div style="font-size:1.2rem;line-height:1;">🧩</div>
+        <div>
+          <h1>UI Platform — Conventions</h1>
+          <div class="sub">Architecture Spec v1.5 · Production-ready · Generator/CI-ready</div>
+        </div>
+      </div>
+
+      <div class="pillrow">
+        <span class="pill ok">SSOT: <b>Roadmap v5.2</b></span>
+        <span class="pill">Scope: <b>Tokens · Catalog · Components · Tools · CI</b></span>
+        <span class="pill warn">Rule: <b>Predictable & Minimal</b></span>
+      </div>
+
+      <input class="search" id="search" placeholder="Поиск по документу..." />
+      <nav class="toc" id="toc"></nav>
+    </aside>
+
+    <main class="content" id="content">
+      <div class="header">
+        <h2>UI Platform — Conventions & Architecture Spec</h2>
+        <p>
+          Этот документ задаёт “как мы делаем” для структуры проекта, токенов, компонентов, UI Catalog, генераторов и проверок.
+          Он минимально бюрократичный: только правила, которые реально обеспечивают предсказуемость и автоматическую проверяемость.
+        </p>
+        <div class="pillrow">
+          <span class="pill">Version: <b>1.5</b></span>
+          <span class="pill">Status: <b>Production-ready</b></span>
+          <span class="pill">Owner: <b>Tech Lead</b></span>
+        </div>
+      </div>
+
+      <!-- 0 -->
+      <section class="section" id="s0">
+        <h3>0) Purpose</h3>
+        <ul>
+          <li><b>Предсказуемость:</b> одинаковая структура и стиль у всех.</li>
+          <li><b>Автоматическая проверяемость:</b> качество подтверждается скриптами/CI, а не “на глаз”.</li>
+          <li><b>Готовность к ускорению:</b> генератор (B2) и AI (C1) работают по одним правилам.</li>
+          <li><b>Без лишней бюрократии:</b> фиксируем только то, что реально защищает проект.</li>
+        </ul>
+        <div class="ok">
+          <b>SSOT по этапам:</b> Roadmap v5.2 — единственный источник истины по этапам, DoD, метрикам и зависимостям.<br/>
+          <b>SSOT по правилам реализации:</b> этот документ — единственный источник истины по структуре, токенам, CSS и процессу добавления сущностей (components/patterns).
+        </div>
+        <div class="danger">
+          <b>Запрещено:</b> менять структуру/архитектуру “по ходу” вне этапа Roadmap. Любое изменение — только в рамках конкретной задачи Roadmap и фиксируется здесь.
+        </div>
+      </section>
+
+      <!-- 0.1 -->
+      <section class="section" id="s0-1">
+        <h3>0.1) Version History (история изменений спецификации)</h3>
+        <p class="muted">
+          История версий этой спецификации фиксируется в <code>docs/CHANGELOG.md</code> (общий лог проекта) и/или в секции ниже.
+          Минимальный стандарт: при изменении правил структуры/проверок добавляется запись.
+        </p>
+
+        <div class="card">
+          <h5>Встроенный краткий лог (минимум)</h5>
+          <ul>
+            <li><b>v1.5</b> — добавлены: миграция B1, точный механизм B3 (registry → генерация секций), правила patterns в реестре/каталоге, поведение генератора до/после B3, HUMAN-проверка состояний, примеры “технологических хвостов”.</li>
+            <li><b>v1.4</b> — добавлены: пример .stylelintrc, no-hardcode script, ограничения каскада и план перехода каталога на генерацию.</li>
+          </ul>
+        </div>
+
+        <div class="note">
+          <b>Правило:</b> если изменилось “как устроен проект/как проверяем качество” — правим <code>CHANGELOG.md</code>.
+        </div>
+      </section>
+
+      <!-- 1 -->
+      <section class="section" id="s1">
+        <h3>1) SSOT (Single Source of Truth)</h3>
+
+        <div class="grid2">
+          <div class="card">
+            <h5>Источники истины</h5>
+            <ol style="margin:8px 0 8px 18px">
+              <li><b>Roadmap (roadmap.html)</b> — этапы, DoD, метрики, зависимости.</li>
+              <li><b>docs/conventions.*</b> — структура, правила CSS/токенов/каталога.</li>
+              <li><b>tokens/tokens.json</b> — исходные дизайн-токены.</li>
+              <li><b>components/**</b> — компоненты (каждый самодостаточен).</li>
+              <li><b>patterns/**</b> — паттерны (композиции, тоже регистрируются).</li>
+              <li><b>tools/**</b> — автоматизация (tokens, generator, registry, validate).</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h5>Абсолютные запреты</h5>
+            <ul>
+              <li>Редактировать <code>styles/tokens.css</code> вручную.</li>
+              <li>Класть стили компонента в <code>global.css</code> или <code>index.css</code>.</li>
+              <li>Создавать “двойники” входных файлов (2 <code>index.html</code>) без причины и без этапа Roadmap.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="section" id="s2">
+        <h3>2) Project Layout (стабильная структура)</h3>
+
+        <p class="muted">Целевая структура, которой придерживаемся. Любые изменения — только через Roadmap.</p>
+
+        <pre><code>project-root/
+├── index.html                 # UI Catalog (единственный)
+├── roadmap.html               # Roadmap v5.2 (единственный)
+├── styles/
+│   ├── tokens.css             # generated (из tokens.json)
+│   ├── global.css             # базовые глобальные стили
+│   └── index.css              # layout каталога (НЕ стили компонентов)
+├── tokens/
+│   └── tokens.json            # SSOT токенов
+├── tools/
+│   ├── tokens.mjs             # Figma JSON -> CSS vars
+│   ├── gen-component.mjs      # B2 scaffold
+│   ├── registry.mjs           # B3 registry + catalog update
+│   └── validate/
+│       ├── no-hardcode.mjs    # запрет хардкода (regex rules)
+│       └── smoke.mjs          # smoke (опционально позже)
+├── components/
+│   ├── Button/
+│   │   ├── Button.css
+│   │   └── Button.demo.html
+│   ├── Input/
+│   └── Card/
+├── patterns/
+│   └── FormAuth/
+│       ├── FormAuth.demo.html
+│       └── FormAuth.css       # опционально
+├── docs/
+│   ├── conventions.html
+│   ├── onboarding.md
+│   ├── VERSIONING.md
+│   └── CHANGELOG.md
+└── .github/workflows/ci.yml</code></pre>
+
+        <div class="note">
+          <b>Правило “один вход”:</b> <code>index.html</code> и <code>roadmap.html</code> должны быть в единственном экземпляре в project-root.
+        </div>
+
+        <h4>2.1) Миграция существующих компонентов (делается в Stage B1)</h4>
+        <div class="ok">
+          <b>Цель:</b> убрать технологические хвосты и привести к единой структуре.
+        </div>
+        <ol style="margin:8px 0 8px 18px">
+          <li>Найти все “старые” CSS компонентов в <code>styles/</code> (например, <code>button.css</code>, <code>card.css</code>, <code>components/*.css</code>).</li>
+          <li>Переместить каждый компонент в <code>components/ComponentName/ComponentName.css</code>.</li>
+          <li>Обновить подключения в <code>index.html</code> на новые пути.</li>
+          <li>Удалить старые файлы компонентов из <code>styles/</code>, чтобы не было задвоений.</li>
+          <li>Запустить <code>npm run check</code> и открыть UI Catalog для визуальной проверки.</li>
+        </ol>
+        <div class="danger">
+          <b>Запрет:</b> оставлять “двойные источники” (например, и <code>styles/button.css</code>, и <code>components/Button/Button.css</code>).
+          Это создаёт непредсказуемость и ломает SSOT.
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="section" id="s3">
+        <h3>3) CSS Architecture (разграничение ответственности)</h3>
+
+        <h4>3.1 Порядок подключения в index.html</h4>
+        <pre><code>&lt;link rel="stylesheet" href="./styles/tokens.css"&gt;
+&lt;link rel="stylesheet" href="./styles/global.css"&gt;
+
+&lt;!-- component css (временно вручную до B3) --&gt;
+&lt;link rel="stylesheet" href="./components/Button/Button.css"&gt;
+
+&lt;link rel="stylesheet" href="./styles/index.css"&gt;</code></pre>
+
+        <h4>3.2 Где какие стили живут</h4>
+        <div class="grid2">
+          <div class="card">
+            <h5>global.css</h5>
+            <ul>
+              <li>reset / base</li>
+              <li>body, типографика по умолчанию</li>
+              <li>общие контейнеры/утилиты (минимально)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h5>index.css</h5>
+            <ul>
+              <li>только layout UI Catalog: сетки/секции/навигация</li>
+              <li>НЕ стили компонентов/паттернов</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px;">
+          <h5>components/* и patterns/*</h5>
+          <ul>
+            <li>компонент/паттерн самодостаточен, стили лежат рядом</li>
+            <li>никаких глобальных правок (не трогаем <code>:root</code>, <code>body</code>)</li>
+            <li>визуальные значения — только через токены</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section class="section" id="s4">
+        <h3>4) Naming (BEM-прагматик) + ограничения каскада</h3>
+
+        <ul>
+          <li>Блок: <code>.button</code>, <code>.card</code>, <code>.input</code>, <code>.catalog</code></li>
+          <li>Элемент: <code>.catalog__nav</code>, <code>.card__title</code></li>
+          <li>Модификатор: <code>.button--primary</code>, <code>.button--loading</code></li>
+        </ul>
+
+        <div class="ok">
+          <b>Ограничения (для предсказуемости):</b>
+          <ul>
+            <li>Без <b>ID-селекторов</b>.</li>
+            <li>Без каскада глубже <b>2 уровней</b>.</li>
+            <li>Без “залипания” на HTML-теги: избегаем <code>button .child</code>, если можно классом.</li>
+          </ul>
+        </div>
+
+        <div class="note">
+          <b>Авто-проверка:</b> ограничения проверяются Stylelint (см. приложение A).
+          Исключения допустимы только явным правилом в конфиге.
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="section" id="s5">
+        <h3>5) Tokens & No-Hardcode Policy (A1–A2)</h3>
+
+        <h4>5.1 Token naming (семантика, стабильность)</h4>
+        <ul>
+          <li>Токены семантические: <code>color.primary</code>, <code>color.surface</code>, <code>space.4</code>, <code>radius.md</code>.</li>
+          <li>Запрещены “значения в имени”: <code>blue500</code>, <code>px16</code>.</li>
+          <li>Переименование токенов — только через этап миграции (Roadmap).</li>
+        </ul>
+
+        <h4>5.2 Generated file policy</h4>
+        <div class="danger">
+          <b>styles/tokens.css</b> генерируется из <code>tokens/tokens.json</code> командой (A1).
+          Ручные правки запрещены. Любой PR должен позволять воспроизвести генерацию одной командой.
+        </div>
+
+        <h4>5.3 Запрет хардкода (правило A2)</h4>
+        <div class="grid2">
+          <div class="card">
+            <h5>Запрещено в CSS компонентов/паттернов</h5>
+            <ul>
+              <li>цвета: <code>#hex</code>, <code>rgb()</code>, <code>rgba()</code>, <code>hsl()</code>, именованные цвета</li>
+              <li><code>padding/margin/gap</code> числами (должны быть <code>var(--space-*)</code>)</li>
+              <li><code>border-radius</code> числами (должно быть <code>var(--radius-*)</code>)</li>
+              <li><code>font-size/font-weight</code> числами (только токены, если заведены)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h5>Разрешено (layout/behavior)</h5>
+            <ul>
+              <li><code>display/flex/grid/position/z-index</code></li>
+              <li><code>transition/transform/animation</code> (без цветов/размеров, если это “визуал”)</li>
+              <li>media queries</li>
+              <li>исключения — только если перечислены в конфиге/allowlist</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note">
+          <b>Важно:</b> запрет хардкода проверяется: Stylelint + no-hardcode script.
+          Примеры конфигов — в приложении A и B.
+        </div>
+      </section>
+
+      <!-- 6 -->
+      <section class="section" id="s6">
+        <h3>6) Build & Checks (единая проверка качества)</h3>
+
+        <p><b>Цель:</b> одна команда, которая гарантирует соблюдение правил.</p>
+        <pre><code>npm run check</code></pre>
+
+        <div class="card">
+          <h5>Состав npm run check</h5>
+          <ul>
+            <li><b>Stylelint</b> — токены/вложенность/запреты.</li>
+            <li><b>No-hardcode script</b> — быстрый доп. барьер (regex rules).</li>
+            <li><b>Smoke (позже)</b> — проверка ключевых секций каталога (C2).</li>
+          </ul>
+        </div>
+
+        <div class="ok">
+          <b>Принцип:</b> зелёная проверка = можем закрывать этап и двигаться дальше.
+        </div>
+      </section>
+
+      <!-- 7 -->
+      <section class="section" id="s7">
+        <h3>7) UI Catalog (A3) и масштабирование к B3</h3>
+
+        <h4>7.1 Сейчас (A3–B2): допускается ручное подключение</h4>
+        <ul>
+          <li><code>index.html</code> — один файл, секции добавляются вручную.</li>
+          <li>CSS компонентов подключается ссылками в <code>&lt;head&gt;</code>.</li>
+          <li>Demo можно держать inline в секции (до B3).</li>
+        </ul>
+
+        <h4>7.2 После B3: каталог становится “генерируемым”</h4>
+        <div class="note">
+          <b>План B3:</b> <code>registry.mjs</code> читает <code>registry.json</code> и обновляет <code>index.html</code> (или его “вставляемый блок”) автоматически.
+          Ручное редактирование секций прекращаем, чтобы не было расхождений.
+        </div>
+
+        <div class="card">
+          <h5>Definition: “компонент/паттерн в каталоге”</h5>
+          <ul>
+            <li>есть секция/демо, где видны обязательные состояния/варианты</li>
+            <li>подключён CSS (вручную до B3, автоматически после B3)</li>
+            <li>проходит <code>npm run check</code></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 8 -->
+      <section class="section" id="s8">
+        <h3>8) Patterns (Stage B4) — правила и каталог</h3>
+
+        <p class="muted">
+          Паттерны — композиции компонентов (формы/списки/дашборды), ускоряющие сборку экранов.
+          Паттерны регистрируются и отображаются в каталоге аналогично компонентам.
+        </p>
+
+        <div class="ok">
+          <b>Правило:</b> паттерны подчиняются тем же ограничениям (tokens/no-hardcode/предсказуемость).
+        </div>
+
+        <pre><code>patterns/
+└── FormAuth/
+    ├── FormAuth.demo.html   # обязательно для каталога
+    └── FormAuth.css         # опционально, только если реально нужно</code></pre>
+
+        <ul>
+          <li><b>Demo для паттерна</b> рекомендуется считать обязательным, чтобы каталог всегда показывал “как выглядит паттерн”.</li>
+          <li>Паттерн <b>не дублирует</b> стили компонентов. Он задаёт композицию и контейнеры.</li>
+          <li>После B3 паттерны также попадают в <code>registry.json</code> и в отдельную секцию каталога.</li>
+        </ul>
+      </section>
+
+      <!-- 9 -->
+      <section class="section" id="s9">
+        <h3>9) Demo-files (формат и интеграция)</h3>
+
+        <div class="grid2">
+          <div class="card">
+            <h5>Формат</h5>
+            <ul>
+              <li><code>*.demo.html</code> — содержит только фрагмент разметки (без &lt;html&gt;/&lt;head&gt;)</li>
+              <li>все классы — по conventions</li>
+              <li>демо должно показывать состояния/варианты (если это часть DoD)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h5>Интеграция</h5>
+            <ul>
+              <li>До B3: демо вставляется вручную в секцию в <code>index.html</code>.</li>
+              <li>После B3: демо подключается автоматически на основе <code>registry.json</code> через <code>registry.mjs</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h4>9.1) После B3 — как именно подключается демо</h4>
+        <div class="note">
+          <b>Механизм:</b> <code>tools/registry.mjs</code> читает <code>registry.json</code> и генерирует HTML-блоки секций каталога:
+          заголовок секции + вставка содержимого <code>*.demo.html</code> (или fallback-шаблон).
+        </div>
+
+        <pre><code>&lt;!-- index.html: управляемый блок (после B3) --&gt;
+&lt;main&gt;
+  ...
+  &lt;!-- BEGIN: AUTO-GENERATED CATALOG (do not edit) --&gt;
+  ... sections generated from registry.json ...
+  &lt;!-- END: AUTO-GENERATED CATALOG (do not edit) --&gt;
+&lt;/main&gt;</code></pre>
+
+        <div class="danger">
+          После B3 ручные правки внутри AUTO-GENERATED блока запрещены (иначе появятся расхождения и “технологические хвосты”).
+        </div>
+      </section>
+
+      <!-- 10 -->
+      <section class="section" id="s10">
+        <h3>10) Registry & Auto-registration (Stage B3 — контракт)</h3>
+
+        <h4>10.1 Формат registry.json (эталон)</h4>
+        <pre><code>{
+  "version": "1",
+  "components": [
+    {
+      "name": "Button",
+      "css": "components/Button/Button.css",
+      "demo": "components/Button/Button.demo.html",
+      "tags": ["component", "core"],
+      "states": ["default","hover","active","focus","disabled","loading"]
+    }
+  ],
+  "patterns": [
+    {
+      "name": "FormAuth",
+      "css": "patterns/FormAuth/FormAuth.css",
+      "demo": "patterns/FormAuth/FormAuth.demo.html",
+      "tags": ["pattern"]
+    }
+  ]
+}</code></pre>
+
+        <h4>10.2 Правила обновления</h4>
+        <ul>
+          <li>Реестр обновляет <code>tools/registry.mjs</code>.</li>
+          <li>До B3 допускается ручное добавление, но после B3 это становится обязанностью скрипта.</li>
+          <li>CI (C2) падает, если компонент/паттерн существует в папке, но отсутствует в реестре (после B3).</li>
+        </ul>
+      </section>
+
+      <!-- 11 -->
+      <section class="section" id="s11">
+        <h3>11) Adding a Component (процесс добавления)</h3>
+
+        <h4>11.1 Ручной путь (допустим до B2/B3)</h4>
+        <ol style="margin:8px 0 8px 18px">
+          <li>Создать <code>components/ComponentName/</code>.</li>
+          <li>Создать <code>ComponentName.css</code> по правилам токенов/no-hardcode.</li>
+          <li>Создать (рекомендуется) <code>ComponentName.demo.html</code>.</li>
+          <li>Добавить секцию в <code>index.html</code> (демо разметка внутри).</li>
+          <li>Подключить CSS в <code>&lt;head&gt;</code>.</li>
+          <li>Запустить <code>npm run check</code>.</li>
+          <li>Визуально проверить состояния в каталоге.</li>
+        </ol>
+
+        <h4>11.2 Генератор (Stage B2) — поведение до/после B3</h4>
+        <pre><code>node tools/gen-component.mjs --name ComponentName</code></pre>
+
+        <div class="grid2">
+          <div class="card">
+            <h5>До B3 (без реестра)</h5>
+            <ul>
+              <li>создаёт папку и файлы компонента (css + demo)</li>
+              <li><b>может</b> дописать секцию в конец <code>index.html</code> (в заранее отмеченную область)</li>
+              <li><b>может</b> добавить &lt;link&gt; на CSS компонента в &lt;head&gt;</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h5>После B3 (с реестром)</h5>
+            <ul>
+              <li>создаёт папку и файлы компонента (css + demo)</li>
+              <li>обновляет <code>registry.json</code> (добавляет запись)</li>
+              <li><code>registry.mjs</code> обновляет каталог (AUTO-GENERATED блок)</li>
+              <li>генератор <b>не правит вручную секции</b> каталога</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note">
+          Это делает поведение предсказуемым: до B3 — минимум автоматизации без реестра, после B3 — всё через реестр.
+        </div>
+      </section>
+
+      <!-- 12 -->
+      <section class="section" id="s12">
+        <h3>12) Component States (обязательные состояния)</h3>
+
+        <p>Интерактивные компоненты обязаны иметь стили для:</p>
+        <ul>
+          <li><code>:hover</code>, <code>:active</code>, <code>:focus</code></li>
+          <li><code>:disabled</code> (если применимо)</li>
+          <li><code>--loading</code> или эквивалент (если заявлено в DoD)</li>
+        </ul>
+
+        <div class="note">
+          <b>Проверка:</b> наличие состояний подтверждается <b>HUMAN</b> при приёмке (визуальная проверка в UI Catalog) и фиксируется в DoD задачи.
+        </div>
+      </section>
+
+      <!-- 13 -->
+      <section class="section" id="s13">
+        <h3>13) CI / Pre-commit (минимально достаточный уровень)</h3>
+
+        <div class="grid2">
+          <div class="card">
+            <h5>Локально (обязательно)</h5>
+            <pre><code>npm run check</code></pre>
+            <p class="muted">husky + lint-staged — только если реально ускоряет и не мешает (решение фиксируется этапом Roadmap).</p>
+          </div>
+          <div class="card">
+            <h5>CI (Stage C2)</h5>
+            <ul>
+              <li>запуск <code>npm run check</code> на PR</li>
+              <li>запрет merge при красном CI</li>
+              <li>smoke test каталога (опционально)</li>
+              <li>после B3: проверка “папка есть → запись в registry есть”</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14 -->
+      <section class="section" id="s14">
+        <h3>14) Definition of Done (как закрываем этапы)</h3>
+
+        <ul>
+          <li>выполнены все пункты DoD конкретной задачи Roadmap</li>
+          <li>достигнуты метрики AUTO/HUMAN (если есть)</li>
+          <li><code>npm run check</code> проходит</li>
+          <li>нет “технологических хвостов”</li>
+        </ul>
+
+        <h4>14.1) Что считаем “технологическими хвостами” (примеры)</h4>
+        <div class="card">
+          <h5>Примеры хвостов (нельзя оставлять)</h5>
+          <ul>
+            <li>дублирующиеся файлы/подключения (2 CSS одного компонента в разных местах)</li>
+            <li>временные обходы правил (закомментированные куски “потом поправим”)</li>
+            <li>неиспользуемые файлы после миграции (старые <code>styles/button.css</code>)</li>
+            <li>демо/секция есть, но не соответствует текущему компоненту</li>
+            <li>локальные “эксперименты” в root без папки/этапа Roadmap</li>
+          </ul>
+        </div>
+
+        <div class="ok">
+          Закрыли этап → ставим <b>Done</b> в Roadmap. Это фиксирует состояние и делает движение предсказуемым.
+        </div>
+      </section>
+
+      <!-- 15 -->
+      <section class="section" id="s15">
+        <h3>15) Conflict resolution (если сомнения)</h3>
+        <ol style="margin:8px 0 8px 18px">
+          <li>Смотрим Roadmap (DoD/метрики текущего этапа).</li>
+          <li>Смотрим этот документ (структура/правила).</li>
+          <li>Выбираем самое безопасное решение, которое проходит <code>npm run check</code> и не ломает структуру.</li>
+          <li>Если не решается — добавляем этап/уточнение в Roadmap (а не “правим на месте”).</li>
+        </ol>
+      </section>
+
+      <!-- APP A -->
+      <section class="section" id="app-a">
+        <h3>Appendix A — Example .stylelintrc (минимально достаточный)</h3>
+        <p class="muted">
+          Пример. Ключевые правила: no-hardcode + nesting/cascade. Остальное добавляем только если это реально повышает качество.
+        </p>
+        <pre><code>{
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "color-named": "never",
+    "color-no-hex": true,
+
+    "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla"],
+
+    "selector-max-id": 0,
+    "max-nesting-depth": 2,
+    "selector-max-compound-selectors": 3,
+
+    "declaration-property-value-disallowed-list": {
+      "/^padding/": ["/^\\d/"],
+      "/^margin/": ["/^\\d/"],
+      "/^gap/": ["/^\\d/"],
+      "/^border-radius/": ["/^\\d/"]
+    }
+  }
+}</code></pre>
+      </section>
+
+      <!-- APP B -->
+      <section class="section" id="app-b">
+        <h3>Appendix B — Example tools/validate/no-hardcode.mjs</h3>
+        <p class="muted">Скрипт как “второй барьер”: простые правила, которые сложно обойти случайно.</p>
+        <pre><code>/**
+ * no-hardcode.mjs (example)
+ * Checks only components/ and patterns/ (not styles/tokens.css).
+ * Fail if it finds hex/rgb/rgba/hsl or numeric padding/margin/gap/radius.
+ */
+
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOTS = ["components", "patterns"];
+const EXCLUDE = new Set(["styles/tokens.css"]);
+const FILE_RE = /\.(css|html)$/i;
+
+// Keep exceptions explicit and minimal:
+const ALLOWLIST = [
+  // example: allow "border: 0" or "border: none" patterns if needed
+];
+
+const RULES = [
+  { name: "HEX_COLOR", re: /#[0-9a-fA-F]{3,8}\\b/g },
+  { name: "RGB_FN", re: /\\brgba?\\s*\\(/g },
+  { name: "HSL_FN", re: /\\bhsla?\\s*\\(/g },
+
+  { name: "PADDING_NUM", re: /\\bpadding[^:]*:\\s*\\d/gi },
+  { name: "MARGIN_NUM",  re: /\\bmargin[^:]*:\\s*\\d/gi },
+  { name: "GAP_NUM",     re: /\\bgap[^:]*:\\s*\\d/gi },
+  { name: "RADIUS_NUM",  re: /\\bborder-radius[^:]*:\\s*\\d/gi }
+];
+
+function walk(dir, out=[]) {
+  if (!fs.existsSync(dir)) return out;
+  for (const name of fs.readdirSync(dir)) {
+    const p = path.join(dir, name);
+    const st = fs.statSync(p);
+    if (st.isDirectory()) walk(p, out);
+    else if (st.isFile() && FILE_RE.test(p)) out.push(p);
+  }
+  return out;
+}
+
+function isExcluded(file) {
+  const norm = file.replace(/\\\\/g, "/");
+  for (const ex of EXCLUDE) if (norm.endsWith(ex)) return true;
+  return false;
+}
+
+let failed = false;
+for (const root of ROOTS) {
+  for (const file of walk(root)) {
+    if (isExcluded(file)) continue;
+
+    const content = fs.readFileSync(file, "utf8");
+
+    for (const rule of RULES) {
+      const m = content.match(rule.re);
+      if (m && m.length) {
+        const hit = m[0];
+        const allowed = ALLOWLIST.some(a => a instanceof RegExp ? a.test(hit) : hit.includes(a));
+        if (allowed) continue;
+
+        console.error(`[no-hardcode] ${rule.name} in ${file}`);
+        failed = true;
+        break;
+      }
+    }
+  }
+}
+
+if (failed) process.exit(1);
+console.log("[no-hardcode] OK");</code></pre>
+      </section>
+
+      <!-- APP C -->
+      <section class="section" id="app-c">
+        <h3>Appendix C — Minimal package.json scripts (пример)</h3>
+        <pre><code>{
+  "scripts": {
+    "tokens:build": "node tools/tokens.mjs",
+    "lint:css": "stylelint \"**/*.css\"",
+    "validate:no-hardcode": "node tools/validate/no-hardcode.mjs",
+    "check": "npm run lint:css && npm run validate:no-hardcode"
+  }
+}</code></pre>
+      </section>
+
+      <div class="footer">
+        <div>© UI Platform — Conventions v1.5 · <span id="lastmod"></span></div>
+        <div class="muted">SSOT: Roadmap v5.2 · Изменения только через Roadmap</div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function(){
+      const toc = document.getElementById('toc');
+      const sections = Array.from(document.querySelectorAll('.section'));
+      const search = document.getElementById('search');
+
+      toc.innerHTML = sections.map(s => {
+        const h = s.querySelector('h3');
+        const title = h ? h.textContent.trim() : s.id;
+        return `<a href="#${s.id}">${title}</a>`;
+      }).join('');
+
+      const links = Array.from(toc.querySelectorAll('a'));
+      function setActive(){
+        const vh = window.innerHeight;
+        let best = null, bestVis = 0;
+        for (const s of sections){
+          const r = s.getBoundingClientRect();
+          const top = Math.max(0, r.top);
+          const bot = Math.min(vh, r.bottom);
+          const vis = Math.max(0, bot - top);
+          if (vis > bestVis){ bestVis = vis; best = s; }
+        }
+        if (best){
+          const id = '#'+best.id;
+          links.forEach(a => a.classList.toggle('active', a.getAttribute('href')===id));
+        }
+      }
+      window.addEventListener('scroll', () => requestAnimationFrame(setActive));
+      setActive();
+
+      const original = new Map();
+      sections.forEach(s => original.set(s.id, s.innerHTML));
+
+      function restore(){
+        sections.forEach(s => s.innerHTML = original.get(s.id));
+      }
+
+      function highlight(node, q){
+        if (!q) return;
+        const ignoreTags = new Set(['pre','code','script','style','mark']);
+        if (node.nodeType === Node.ELEMENT_NODE && ignoreTags.has(node.tagName.toLowerCase())) return;
+
+        if (node.nodeType === Node.TEXT_NODE){
+          const val = node.nodeValue;
+          const low = val.toLowerCase();
+          const idx = low.indexOf(q);
+          if (idx === -1) return;
+
+          const frag = document.createDocumentFragment();
+          let last = 0, cur = idx;
+          while (cur !== -1){
+            if (cur > last) frag.appendChild(document.createTextNode(val.slice(last, cur)));
+            const m = document.createElement('mark');
+            m.textContent = val.slice(cur, cur + q.length);
+            frag.appendChild(m);
+            last = cur + q.length;
+            cur = low.indexOf(q, last);
+          }
+          if (last < val.length) frag.appendChild(document.createTextNode(val.slice(last)));
+          node.parentNode.replaceChild(frag, node);
+          return;
+        }
+        node.childNodes.forEach(ch => highlight(ch, q));
+      }
+
+      let t=null;
+      search.addEventListener('input', () => {
+        clearTimeout(t);
+        t=setTimeout(() => {
+          const q = search.value.trim().toLowerCase();
+          restore();
+          if (!q) return;
+          sections.forEach(s => highlight(s, q));
+        }, 120);
+      });
+
+      document.getElementById('lastmod').textContent = 'Last modified: ' + document.lastModified;
+    })();
+  </script>
+</body>
+</html>
